@@ -15,7 +15,7 @@ if (layout) {
     layout.regiao.append(
         el('div', { class: 'tertiary-navigation' }, el('h2', {}, 'Gerenciar cursos e categorias'),
             el('a', { class: 'btn btn-primary', href: '/course/edit.html' }, 'Criar novo curso')),
-        el('div', { class: 'row' }, colCategorias, colCursos));
+        el('div', { class: 'row gestao-cursos' }, colCategorias, colCursos));
 
     async function excluir(c) {
         const ok = await Modal.confirmar('Você tem certeza que deseja excluir completamente este curso e todos os dados que ele contém?',

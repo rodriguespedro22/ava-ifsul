@@ -55,28 +55,40 @@ export class ConteudoCurso {
                         el('div', { class: 'activity-altcontent text-break' }, el('div', { class: 'no-overflow' }, html(a.descricaoHtml))),
                         this.#selos(a), this.ganchos.acoesAtividade?.(a) ?? null)));
         }
-        const { classe, categoria } = a.icone();
         const nome = el('span', { class: 'instancename' }, a.titulo, el('span', { class: 'accesshide' }, ` ${a.rotuloTipo()}`));
-        const datas = a.linhasDeData();
+        const datas = a.disponivel ? a.linhasDeData() : [];
+        const status = this.#status(a);
         return el('li', { class: classes, id: `module-${a.id}`, 'data-for': 'cmitem', 'data-id': a.id },
             el('div', { class: 'activity-item focus-control', 'data-activityname': a.titulo, 'data-region': 'activity-card' },
                 el('div', { class: 'activity-grid' },
-                    el('div', { class: `activity-icon activityiconcontainer smaller ${categoria} courseicon align-self-start me-2` }, icone(classe)),
                     el('div', { class: 'activity-name-area activity-instance d-flex flex-column me-2' },
                         el('div', { class: `activitytitle modtype_${modulo} position-relative align-self-start` },
                             el('div', { class: 'activityname' },
-                                a.disponivel ? el('a', { href: a.url(), class: 'aalink stretched-link' }, nome) : el('span', { class: 'dimmed_text' }, nome)))),
+                                a.disponivel ? el('a', { href: a.url(), class: 'aalink stretched-link' }, nome) : el('span', { class: 'dimmed_text' }, nome))),
+                        el('div', { 'data-region': 'activity-dates', class: 'activity-meta' },
+                            el('span', { class: 'activity-tipo', 'aria-hidden': 'true' }, a.rotuloTipo()),
+                            ...datas.map((linha) => {
+                                const [rotulo, ...resto] = linha.split(': ');
+                                return el('span', { class: 'activity-data' }, `${rotulo} ${resto.join(': ')}`);
+                            }))),
+                    status,
                     this.#selos(a),
                     this.ganchos.acoesAtividade?.(a) ?? null,
-                    datas.length && a.disponivel ? el('div', { 'data-region': 'activity-dates', class: 'activity-dates me-sm-2' },
-                        ...datas.map((linha) => {
-                            const [rotulo, ...resto] = linha.split(': ');
-                            return el('div', {}, el('strong', {}, `${rotulo}:`), ` ${resto.join(': ')}`);
-                        })) : null,
                     a.restricao ? el('div', { class: 'activity-information' },
                         el('div', { 'data-region': 'availabilityinfo', class: 'availabilityinfo isrestricted' },
                             el('span', { class: 'badge rounded-pill badge-restricted' }, icone('fa-lock'), 'Restrito'),
                             el('span', {}, a.restricao.texto))) : null)));
+    }
+
+    /** Status do prazo (tarefa/questionário): encerrado, vence em até 48 h ou aberto. */
+    #status(a, agora = Date.now()) {
+        if (!a.disponivel) return null;
+        const prazo = a.detalhes?.vencimento ?? a.detalhes?.fechamento;
+        if (!prazo) return null;
+        const falta = new Date(prazo).getTime() - agora;
+        if (Number.isNaN(falta)) return null;
+        const [texto, tipo] = falta < 0 ? ['Prazo encerrado', 'encerrado'] : falta < 48 * 3600e3 ? ['Vence em breve', 'urgente'] : ['Aberta', 'aberto'];
+        return el('span', { class: `status-atividade status-${tipo}` }, texto);
     }
 
     #selos(a) {

@@ -4,7 +4,8 @@ import { Estado } from '../componentes/Estado.js';
 import { api } from '../api/ApiClient.js';
 import { Curso } from '../modelos/Curso.js';
 import { el, icone, limpar } from '../util/dom.js';
-import { imagemCurso } from '../util/imagemCurso.js';
+import { corDisciplina } from '../util/coresDisciplina.js';
+import { formatarNota } from '../util/notas.js';
 
 // Requisito 5: "Meus cursos" (my/courses.html) — agrupamento, busca, ordenação e visão.
 const layout = await Layout.montar({ titulo: 'Meus cursos', ativo: 'mycourses', classeBody: 'pagelayout-mycourses path-my' });
@@ -13,7 +14,7 @@ const hoje = new Date().toISOString().slice(0, 10);
 const prefs = {
     agrupamento: localStorage.getItem('apnp.cursos.agrupamento') ?? 'all',
     ordem: localStorage.getItem('apnp.cursos.ordem') ?? 'fullname',
-    visao: localStorage.getItem('apnp.cursos.visao') ?? 'card',
+    visao: localStorage.getItem('apnp.cursos.visao') === 'summary' ? 'summary' : 'list',
     busca: '',
 };
 
@@ -26,9 +27,10 @@ const AGRUPAMENTOS = [
     { valor: 'passado', texto: 'Encerrados', rotulo: 'Mostrar cursos encerrados' },
 ];
 const ORDENS = [{ valor: 'fullname', texto: 'Ordenar por nome do curso' }, { valor: 'recente', texto: 'Ordenar por último acesso' }];
-const VISOES = [{ valor: 'card', texto: 'Cartão' }, { valor: 'list', texto: 'Lista' }, { valor: 'summary', texto: 'Resumo' }];
+const VISOES = [{ valor: 'list', texto: 'Lista' }, { valor: 'summary', texto: 'Resumo' }];
 
 let cursos = [];
+let progresso = new Map();
 const lista = el('div', { 'data-region': 'courses-view' });
 
 function menu(chave, opcoes, rotulo, classe = 'dropdown mb-1 me-1') {
@@ -70,31 +72,24 @@ function filtrados() {
     return prefs.ordem === 'fullname' ? [...r].sort((a, b) => a.nomeCompleto.localeCompare(b.nomeCompleto, 'pt-BR')) : [...r].sort((a, b) => b.id - a.id);
 }
 
-function cartao(c) {
-    return el('div', { class: 'col d-flex px-1' },
-        el('div', { class: 'card course-card mx-1 w-100', role: 'listitem', 'data-region': 'course-content', 'data-course-id': c.id },
-            el('a', { href: c.urlView(), tabindex: '-1' }, el('div', { class: 'card-img-top', style: `background-image: ${imagemCurso(c.id)}` },
-                el('span', { class: 'visually-hidden' }, c.nomeCompleto))),
-            el('div', { class: 'card-body pe-1 course-info-container' },
-                el('div', { class: 'd-flex align-items-start' }, el('div', { class: 'w-100 text-truncate' },
-                    el('a', { href: c.urlView(), class: 'aalink coursename me-2 mb-1' },
-                        el('span', { class: 'visually-hidden' }, 'Nome do curso'),
-                        el('span', { class: 'multiline', title: c.nomeCompleto }, c.nomeCompleto)),
-                    el('div', { class: 'text-muted muted d-flex flex-wrap' },
-                        el('span', { class: 'visually-hidden' }, 'Categoria do curso'),
-                        el('span', { class: 'categoryname text-truncate' }, c.categoriaCurta()))))),
-            el('div', { class: 'd-flex align-items-start' },
-                el('div', { class: 'card-footer border-0 bg-white w-100' },
-                    c.meuPapel ? el('small', { class: 'text-muted' }, c.meuPapel === 'PROFESSOR' ? 'Professor' : 'Estudante') : null))));
-}
-
-function itemLista(c, resumo = false) {
-    return el('div', { class: resumo ? 'course-summaryitem d-flex gap-3' : 'course-listitem', role: 'listitem' },
-        el('div', { class: 'courseimage', style: `background-image: ${imagemCurso(c.id)}` }),
-        el('div', { class: 'flex-grow-1 min-w-0' },
-            el('div', { class: 'text-muted small' }, c.categoriaCurta()),
-            el('a', { href: c.urlView(), class: 'aalink coursename' }, c.nomeCompleto),
-            resumo && c.resumo ? el('p', { class: 'mb-0 mt-2' }, c.resumo) : null));
+// Linha da disciplina: ponto de cor, nome, professor/categoria, progresso e média.
+function linha(c, resumo = false) {
+    const cor = corDisciplina(c.id);
+    const p = progresso.get(c.id);
+    const pct = p && p.total ? Math.round((p.concluidas / p.total) * 100) : null;
+    const detalhe = [p?.professor, c.categoriaCurta(), p && p.total ? `${p.concluidas} de ${p.total} atividades` : null,
+        c.meuPapel === 'PROFESSOR' ? 'Você é professor' : null].filter(Boolean).join(' · ');
+    const temMedia = p && p.media !== null && p.media !== undefined;
+    return el('li', { class: 'linha-disciplina', 'data-course-id': c.id, style: `--disc-fundo:${cor.fundo};--disc-texto:${cor.texto};--disc-ponto:${cor.ponto}` },
+        el('span', { class: 'ponto-disciplina', 'aria-hidden': 'true' }),
+        el('div', { class: 'linha-texto' },
+            el('a', { href: c.urlView(), class: 'coursename' }, c.nomeCompleto),
+            el('span', { class: 'linha-detalhe' }, detalhe),
+            resumo && c.resumo ? el('p', { class: 'linha-resumo' }, c.resumo) : null),
+        pct === null ? null : el('div', { class: 'linha-progresso', role: 'img', 'aria-label': `Progresso: ${pct}%` },
+            el('span', { class: 'barra' }, el('i', { style: `width:${pct}%` })), el('span', { class: 'pct' }, `${pct}%`)),
+        el('span', { class: `linha-nota${temMedia ? '' : ' vazia'}`, title: 'Média' },
+            el('span', { class: 'visually-hidden' }, 'Média: '), temMedia ? formatarNota(p.media) : '–'));
 }
 
 function desenhar() {
@@ -102,19 +97,15 @@ function desenhar() {
     if (!r.length) {
         limpar(lista).append(el('div', { class: 'text-xs-center text-center mt-3' },
             el('img', { src: '/img/courses.svg', alt: '', style: 'height: 70px; width: 70px' }),
-            el('p', { class: 'text-muted mt-3' }, 'Nenhum curso')));
+            el('p', { class: 'text-muted mt-3' }, prefs.busca ? 'Nenhuma disciplina encontrada para esta busca.' : 'Nenhuma disciplina neste filtro.')));
         return;
     }
-    if (prefs.visao === 'card') {
-        limpar(lista).append(el('div', { class: 'card-grid mx-0 row row-cols-1 row-cols-sm-2 row-cols-lg-3', role: 'list' }, ...r.map(cartao)));
-    } else {
-        limpar(lista).append(el('div', { role: 'list' }, ...r.map((c) => itemLista(c, prefs.visao === 'summary'))));
-    }
+    limpar(lista).append(el('ul', { class: 'lista-disciplinas' }, ...r.map((c) => linha(c, prefs.visao === 'summary'))));
 }
 
 layout.regiao.append(el('section', { class: 'block-region', 'aria-label': 'Blocos de conteúdo principal' },
-    el('section', { class: 'block_myoverview block card mb-3', role: 'region', 'aria-labelledby': 'resumo-cursos' },
-        el('div', { class: 'card-body p-3' },
+    el('section', { class: 'block_myoverview painel-cursos mb-3', role: 'region', 'aria-labelledby': 'resumo-cursos' },
+        el('div', {},
             el('h3', { class: 'visually-hidden', id: 'resumo-cursos' }, 'Resumo dos cursos'),
             el('div', { class: 'card-text content' },
                 el('div', { role: 'search', 'data-region': 'filter', class: 'd-flex align-items-center my-2', 'aria-label': 'Controles do resumo de cursos' },
@@ -128,7 +119,9 @@ layout.regiao.append(el('section', { class: 'block-region', 'aria-label': 'Bloco
 async function carregar() {
     Estado.carregando(lista);
     try {
-        cursos = (await api.get('/cursos')).map((c) => new Curso(c));
+        const [dados, prog] = await Promise.all([api.get('/cursos'), api.get('/painel/progresso').catch(() => [])]);
+        cursos = dados.map((c) => new Curso(c));
+        progresso = new Map((prog ?? []).map((p) => [p.cursoId, p]));
         desenhar();
     } catch (erro) {
         Estado.erro(lista, erro.message, carregar);

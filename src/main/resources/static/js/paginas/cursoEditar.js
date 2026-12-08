@@ -32,7 +32,7 @@ if (layout) {
                 location.href = `/course/view.html?id=${salvo.id}`;
             },
         });
-        layout.regiao.append(el('div', { class: 'tertiary-navigation' }, el('h2', {}, titulo)), form.elemento);
+        layout.regiao.append(el('div', { class: 'tertiary-navigation' }, el('h2', {}, titulo)), el('div', { class: 'painel-form-curso' }, form.elemento));
     } catch (erro) {
         Estado.erro(layout.regiao, erro.message);
     }
