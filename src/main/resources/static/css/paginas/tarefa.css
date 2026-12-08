@@ -1,0 +1,35 @@
+/* mod_assign: status de envio, formulário de envio e avaliação. */
+.page-header-image .activityiconcontainer { width: 52px; height: 52px; margin-right: .5rem; }
+.page-header-image .activityiconcontainer .icon { font-size: 2.2rem; }
+.submissionstatustable h3, .feedback h3, .gradingsummary h3 { font-size: 1.62875rem; font-weight: 500; margin-bottom: .5rem; }
+.submissionsummarytable table, .feedback table, .gradingsummarytable table { margin-bottom: 0; }
+.submissionsummarytable th, .feedback th, .gradingsummarytable th { width: 34%; }
+.generaltable td.submissionstatussubmitted, .generaltable td.submissiongraded, .generaltable td.earlysubmission { background-color: #d7e4d6 !important; }
+.generaltable td.overdue, .generaltable td.latesubmission { background-color: #f4d6d2 !important; }
+.generaltable td.submissionstatusdraft { background-color: #e9ecef !important; }
+.box.boxaligncenter { margin: 0 auto; }
+.texto-envio { white-space: pre-wrap; background: #f8f9fa; border-radius: .5rem; padding: .75rem; }
+.arquivos-envio { list-style: none; padding: 0; margin: 0; }
+.arquivos-envio li { margin: .15rem 0; }
+.arquivos-envio .icon { color: #0099ad; }
+
+/* Gerenciador de arquivos (filemanager) */
+.filemanager { border: 1px solid #8f959e; border-radius: .5rem; }
+.filemanager .fp-toolbar { display: flex; gap: .5rem; padding: .5rem; border-bottom: 1px solid var(--apnp-borda); background: #f8f9fa; border-radius: .5rem .5rem 0 0; }
+.filemanager .fp-area { min-height: 140px; padding: 1rem; display: flex; flex-direction: column; justify-content: center; }
+.filemanager .dndupload-message { text-align: center; color: #6a737b; }
+.filemanager .dndupload-message .icon { display: block; margin: 0 auto .5rem; font-size: 2.5rem; width: auto; height: auto; color: #8f959e; }
+.filemanager.arrastando { border: 2px dashed var(--apnp-primaria); background: #eaf5ec; }
+.filemanager .fp-lista { list-style: none; padding: 0; margin: 0; }
+.filemanager .fp-lista li { display: flex; align-items: center; gap: .5rem; padding: .35rem .5rem; border-radius: .35rem; }
+.filemanager .fp-lista li:hover { background: #f1f3f5; }
+.filemanager .fp-lista .tamanho { color: #6a737b; font-size: .8rem; margin-left: auto; }
+.fp-restricoes { font-size: .8203rem; color: #6a737b; margin-top: .25rem; }
+
+/* Tabela de envios (grading) */
+.tabela-envios th { white-space: nowrap; font-size: .9rem; }
+.tabela-envios td { font-size: .9rem; }
+.tabela-envios .usuario { display: flex; align-items: center; gap: .5rem; white-space: nowrap; }
+.tabela-envios .usuario img { width: 35px; height: 35px; border-radius: 50%; }
+.tabela-envios .texto-curto { max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tabela-envios .badge { font-weight: 400; }

@@ -1,0 +1,56 @@
+/* Página do curso (format_topics no Moodle 5.1) e índice do curso. */
+.course-content ul.topics { list-style: none; padding: 0; margin: 0; }
+.course-section { list-style: none; margin: 1rem 0 0; padding: 0; scroll-margin-top: 80px; }
+.course-section .section-item { border: 1px solid var(--apnp-borda); border-radius: 1rem; padding: 1rem; }
+.course-section.hidden-section .section-item { background: #f8f9fa; }
+.course-section-header { display: flex; align-items: center; min-height: 32px; }
+.course-section-header .icons-collapse-expand {
+    width: 32px; height: 32px; background: #eaf5ec; color: var(--apnp-primaria); border-radius: .5rem; margin-right: 1rem;
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; border: 1px solid transparent;
+}
+.course-section-header .icons-collapse-expand .icon { margin: 0; font-size: 1rem; }
+.course-section-header .icons-collapse-expand.collapsed .expanded-icon,
+.course-section-header .icons-collapse-expand:not(.collapsed) .collapsed-icon { display: none; }
+.course-section .sectionname { font-size: 1.36rem; font-weight: 500; margin: 0; }
+.course-section .sectionname a { color: var(--apnp-texto); }
+.section-collapsemenu { white-space: nowrap; }
+.course-section .summarytext { margin: 1rem 0 0; }
+.course-section .summarytext p:last-child { margin-bottom: 0; }
+.course-section ul.section { list-style: none; margin: .5rem 0 0; padding: 0; }
+.activity { list-style: none; }
+.activity + .activity { border-top: 1px solid var(--apnp-borda); }
+.activity-item { padding: .75rem; border-radius: 1rem; position: relative; scroll-margin-top: 80px; }
+.activity-item:hover { background: rgba(0, 0, 0, .02); }
+.activity-item.destacada { box-shadow: 0 0 0 .2rem rgba(47, 158, 65, .5); }
+.activity-grid { display: flex; flex-wrap: wrap; align-items: flex-start; }
+.activity-name-area { min-height: 32px; justify-content: center; }
+.activityname a, .activityname .instancename { font-size: .9375rem; }
+.activity .activityname a { color: var(--apnp-primaria); }
+.activity.dimmed .activityname, .activity .activityname .dimmed_text { color: #6a737b; }
+.activity-dates { flex-basis: 100%; padding-left: 40px; font-size: .875rem; color: #495057; margin-top: .25rem; }
+.activity-dates > div { display: inline-block; margin-right: 1rem; }
+.activity-information { flex-basis: 100%; padding-left: 40px; margin-top: .5rem; }
+.activity-altcontent { margin-top: .25rem; width: 100%; }
+.activity-altcontent img { max-width: 100%; height: auto; }
+.availabilityinfo {
+    background: #f8f9fa; border-radius: .5rem; padding: .5rem .75rem; font-size: .875rem; color: #495057; display: flex; gap: .5rem; align-items: baseline;
+}
+.badge-restricted { background: #e9ecef; color: #1d2125; font-weight: 400; }
+.badge-oculto { background: #e9ecef; color: #1d2125; font-weight: 400; font-size: .75rem; }
+.accesshide { position: absolute; left: -10000px; font-size: 1em; font-weight: 400; }
+
+/* Índice do curso (gaveta esquerda) */
+.courseindex .courseindex-section { margin-bottom: .25rem; }
+.courseindex .courseindex-item { display: flex; align-items: center; padding: .5rem; border-radius: .5rem; border: 1px solid transparent; }
+.courseindex .courseindex-item:hover { background: #e9ecef; }
+.courseindex .courseindex-section-title { font-weight: 700; }
+.courseindex .courseindex-section-title .courseindex-link { color: rgba(29, 33, 37, .75); }
+.courseindex .courseindex-chevron { color: rgba(29, 33, 37, .75); padding-right: .25rem; display: inline-flex; cursor: pointer; }
+.courseindex .courseindex-chevron .icon { margin: 0; font-size: .8rem; }
+.courseindex .courseindex-chevron.collapsed .expanded-icon,
+.courseindex .courseindex-chevron:not(.collapsed) .collapsed-icon { display: none; }
+.courseindex .courseindex-sectioncontent .courseindex-item { padding-left: 2rem; }
+.courseindex .courseindex-link { color: var(--apnp-texto); text-decoration: none; min-width: 0; }
+.courseindex .courseindex-link:hover { text-decoration: underline; }
+.courseindex .courseindex-locked .icon { color: #6a737b; font-size: .8rem; }
+.courseindex .dimmed .courseindex-link { color: #6a737b; }

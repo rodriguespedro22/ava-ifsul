@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="200" viewBox="0 0 400 200" role="img" aria-label="AVA IFSul">
+  <rect x="40" y="38" width="64" height="64" rx="10" fill="#2f9e41"/>
+  <rect x="40" y="110" width="64" height="52" rx="10" fill="#ca3120"/>
+  <rect x="112" y="38" width="52" height="124" rx="10" fill="#2f9e41"/>
+  <text x="182" y="98" font-family="Open Sans, Arial, sans-serif" font-size="40" font-weight="700" fill="#1d2125">Moodle</text>
+  <text x="182" y="146" font-family="Open Sans, Arial, sans-serif" font-size="40" font-weight="400" fill="#2f9e41">Câmpus</text>
+</svg>

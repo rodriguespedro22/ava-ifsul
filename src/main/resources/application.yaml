@@ -1,0 +1,39 @@
+spring:
+  application:
+    name: apnp
+  datasource:
+    url: jdbc:h2:file:./dados/apnp;AUTO_SERVER=TRUE
+    username: sa
+    password: ""
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 25MB
+  jackson:
+    time-zone: America/Sao_Paulo
+  web:
+    resources:
+      cache:
+        # O navegador revalida HTML/CSS/JS a cada carga (resposta 304 se não mudou), então atualizações aparecem na hora.
+        cachecontrol:
+          no-cache: true
+
+server:
+  servlet:
+    session:
+      timeout: 2h
+      cookie:
+        same-site: lax
+        http-only: true
+
+app:
+  uploads:
+    dir: ./dados/uploads

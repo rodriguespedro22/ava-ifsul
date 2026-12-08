@@ -1,0 +1,41 @@
+/* Painel: blocos Linha do tempo e Calendário (block_timeline, block_calendar_month). */
+.block .card-title { font-size: 1.171875rem; font-weight: 500; }
+.block.card { border: 1px solid rgba(0, 0, 0, .176); border-radius: .5rem; }
+.block_timeline .btn-outline-secondary { color: #6a737b; border-color: #6a737b; }
+.block_timeline .btn-outline-secondary:hover, .block_timeline .btn-outline-secondary.show { color: #fff; background: #6a737b; }
+.block_timeline .searchbar { min-width: 220px; }
+.block_timeline .searchbar label { position: absolute; }
+.block_timeline .btn-clear { position: absolute; right: 0; z-index: 5; border: 0; }
+.timeline-event-list-item .event-name a { color: var(--apnp-primaria); font-weight: 700; }
+.timeline-event-list-item small { font-size: .8203rem; }
+.timeline-event-list-item .event-name-container { min-width: 0; }
+.timeline-event-list-item .event-action { margin: 0; }
+.line-height-3 { line-height: 1.3; }
+
+.maincalendar .header { gap: .25rem; }
+.maincalendar .cal_courses_flt { width: auto; max-width: 340px; }
+.calendar-controls { display: flex; justify-content: space-between; align-items: center; padding: .5rem 0; }
+.calendar-controls .current { font-size: 1.36rem; font-weight: 500; margin: 0; text-align: center; flex: 1; }
+.calendar-controls .arrow_link { color: var(--apnp-primaria); }
+.calendarmonth { width: 100%; table-layout: fixed; border-collapse: collapse; }
+.calendarmonth th { font-weight: 700; padding: 1px 1px 1px 1rem; border: 1px dotted var(--apnp-borda); text-align: left; }
+.calendarmonth td { height: 7rem; padding: 4px; vertical-align: top; border: 1px dotted var(--apnp-borda); text-align: left; overflow: hidden; }
+.calendarmonth td.dayblank { background: transparent; }
+.calendarmonth .day-number-circle { display: inline-block; width: 30px; height: 30px; line-height: 30px; text-align: center; border-radius: 50%; }
+.calendarmonth .day-number { color: var(--apnp-primaria); }
+.calendarmonth td.today .day-number-circle { background: var(--apnp-primaria); }
+.calendarmonth td.today .day-number { color: #fff; }
+.calendarmonth td.feriado { background: #fdf6ec; }
+.calendarmonth ul { list-style: none; padding: 0; margin: .25rem 0 0; }
+.calendarmonth li { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: .8203rem; line-height: 1.4; }
+.calendarmonth li a { color: var(--apnp-texto); }
+.calendar-circle { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: .3rem; vertical-align: middle; }
+.calendar_event_course { background: #c70827; }
+.calendar_event_holiday { background: var(--apnp-aviso); }
+.calendar-feriado { font-size: .8203rem; color: #7d5a29; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 767.98px) {
+    .calendarmonth td { height: 3rem; text-align: center; }
+    .calendarmonth .eventname, .calendarmonth [data-region="day-content"] { display: none; }
+    .calendarmonth td.hasevent .day-number-circle { box-shadow: inset 0 -3px 0 #c70827; }
+}
+.proximos-feriados li { font-size: .9rem; }

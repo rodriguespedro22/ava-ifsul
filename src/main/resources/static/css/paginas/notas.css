@@ -1,0 +1,30 @@
+/* Livro de notas e participantes. */
+.tertiary-navigation { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding-bottom: 1rem; margin-bottom: 1rem; border-bottom: 1px solid var(--apnp-borda); }
+.tertiary-navigation h2 { font-size: 1.40625rem; margin: 0 auto 0 0; font-weight: 700; }
+.gradereport-grader { overflow-x: auto; border: 1px solid var(--apnp-borda); border-radius: .5rem; }
+.gradereport-grader table { margin: 0; white-space: nowrap; }
+.gradereport-grader th, .gradereport-grader td { padding: .6rem .75rem; vertical-align: middle; font-size: .9rem; }
+.gradereport-grader thead th { background: #f8f9fa; font-weight: 700; }
+.gradereport-grader .usuario-fixo { position: sticky; left: 0; background: #fff; z-index: 1; box-shadow: 1px 0 0 var(--apnp-borda); }
+.gradereport-grader thead .usuario-fixo { background: #f8f9fa; }
+.gradereport-grader td.nota { text-align: right; }
+.gradereport-grader .total { font-weight: 700; background: #f1f3f5; }
+.gradereport-grader tfoot td, .gradereport-grader tfoot th { background: #f8f9fa; font-weight: 700; }
+.gradereport-grader .item-ativ { display: inline-flex; align-items: center; gap: .35rem; }
+.gradereport-grader .item-ativ .icon { font-size: 1rem; }
+.user-grade th, .user-grade td { vertical-align: middle; font-size: .9rem; }
+.user-grade .level1 { font-weight: 700; background: #f8f9fa; }
+.user-grade .item-ativ { display: flex; align-items: center; gap: .5rem; }
+.user-grade .item-ativ .tipo { display: block; font-size: .75rem; color: #6a737b; }
+.user-grade .baggt { font-weight: 700; }
+.usuario-celula { display: flex; align-items: center; gap: .5rem; }
+.usuario-celula img { width: 35px; height: 35px; border-radius: 50%; }
+.initialbar { display: flex; flex-wrap: wrap; align-items: center; gap: .15rem; margin-bottom: .75rem; font-size: .875rem; }
+.initialbar .rotulo { font-weight: 700; margin-right: .5rem; min-width: 7rem; }
+.initialbar button { border: 0; background: none; color: var(--apnp-primaria); padding: .1rem .4rem; border-radius: .25rem; }
+.initialbar button.active { background: var(--apnp-primaria); color: #fff; }
+.resultados-usuarios { max-height: 240px; overflow-y: auto; border: 1px solid var(--apnp-borda); border-radius: .5rem; }
+.resultados-usuarios label { display: flex; gap: .5rem; align-items: center; padding: .4rem .6rem; cursor: pointer; margin: 0; }
+.resultados-usuarios label:hover { background: #f1f3f5; }
+.resultados-usuarios .email { color: #6a737b; font-size: .8rem; }
+.user-grade tbody th[scope="row"] { min-width: 240px; }

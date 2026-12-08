@@ -1,0 +1,466 @@
+{
+  "info": {
+    "name": "APNP - Moodle Câmpus (clone)",
+    "description": "Fluxo do administrador: login, CRUD de usuário e curso, matrícula, participantes e exportação JSON/XML. Rode na ordem com o Runner. A sessão vai no cookie (o Postman guarda sozinho).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Login como admin",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base}}/api/auth/login",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "login"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"admin\",\n  \"senha\": \"{{senhaDemo}}\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Quem sou eu",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base}}/api/auth/me",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "me"
+          ]
+        }
+      }
+    },
+    {
+      "name": "3. Criar usuário",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base}}/api/usuarios",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "api",
+            "usuarios"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"aluno.postman\",\n  \"email\": \"aluno.postman@exemplo.com\",\n  \"senha\": \"Senha@Teste1\",\n  \"nome\": \"Bruna\",\n  \"sobrenome\": \"Teixeira\",\n  \"cidade\": \"Charqueadas\",\n  \"papelGlobal\": \"USUARIO\",\n  \"ativo\": true\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('201', () => pm.response.to.have.status(201));",
+              "pm.collectionVariables.set('usuarioId', pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Criar usuário duplicado (409)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base}}/api/usuarios",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "api",
+            "usuarios"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"aluno.postman\",\n  \"email\": \"outro@exemplo.com\",\n  \"senha\": \"Senha@Teste1\",\n  \"nome\": \"Bruna\",\n  \"sobrenome\": \"Teixeira\",\n  \"cidade\": \"Charqueadas\",\n  \"papelGlobal\": \"USUARIO\",\n  \"ativo\": true\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('409', () => pm.response.to.have.status(409));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Criar curso",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base}}/api/cursos",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "api",
+            "cursos"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nomeCompleto\": \"[2026.2] TSI-4AN - Disciplina Postman\",\n  \"nomeBreve\": \"POSTMAN_2026.2\",\n  \"categoria\": \"Campus Charqueadas / Ensino Superior / Tecnólogo em Sistemas para Internet\",\n  \"resumo\": \"Curso criado pela coleção Postman.\",\n  \"dataInicio\": \"2026-08-03\",\n  \"dataFim\": \"2026-12-19\",\n  \"visivel\": true\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('201', () => pm.response.to.have.status(201));",
+              "pm.collectionVariables.set('cursoId', pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Listar cursos",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base}}/api/cursos",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "api",
+            "cursos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "7. Matricular usuário como aluno",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base}}/api/cursos/{{cursoId}}/matriculas",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "api",
+            "cursos",
+            "{{cursoId}}",
+            "matriculas"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"usuarioId\": {{usuarioId}},\n  \"papel\": \"ALUNO\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('201', () => pm.response.to.have.status(201));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "8. Matrícula duplicada (409)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base}}/api/cursos/{{cursoId}}/matriculas",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "api",
+            "cursos",
+            "{{cursoId}}",
+            "matriculas"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"usuarioId\": {{usuarioId}},\n  \"papel\": \"ALUNO\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('409', () => pm.response.to.have.status(409));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "9. Participantes do curso",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base}}/api/cursos/{{cursoId}}/participantes",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "api",
+            "cursos",
+            "{{cursoId}}",
+            "participantes"
+          ]
+        }
+      }
+    },
+    {
+      "name": "10. Exportar participantes (JSON)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base}}/api/cursos/{{cursoId}}/participantes/exportar?formato=json",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "api",
+            "cursos",
+            "{{cursoId}}",
+            "participantes",
+            "exportar"
+          ],
+          "query": [
+            {
+              "key": "formato",
+              "value": "json"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "11. Exportar participantes (XML)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base}}/api/cursos/{{cursoId}}/participantes/exportar?formato=xml",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "api",
+            "cursos",
+            "{{cursoId}}",
+            "participantes",
+            "exportar"
+          ],
+          "query": [
+            {
+              "key": "formato",
+              "value": "xml"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "12. Atualizar curso",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base}}/api/cursos/{{cursoId}}",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "api",
+            "cursos",
+            "{{cursoId}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nomeCompleto\": \"[2026.2] TSI-4AN - Disciplina Postman (editada)\",\n  \"nomeBreve\": \"POSTMAN_2026.2\",\n  \"categoria\": \"Campus Charqueadas / Ensino Superior / Tecnólogo em Sistemas para Internet\",\n  \"resumo\": \"Editado.\",\n  \"dataInicio\": \"2026-08-03\",\n  \"dataFim\": \"2026-12-19\",\n  \"visivel\": true\n}"
+        }
+      }
+    },
+    {
+      "name": "13. Excluir curso",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{base}}/api/cursos/{{cursoId}}",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "api",
+            "cursos",
+            "{{cursoId}}"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('204', () => pm.response.to.have.status(204));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "14. Excluir usuário",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{base}}/api/usuarios/{{usuarioId}}",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "api",
+            "usuarios",
+            "{{usuarioId}}"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('204', () => pm.response.to.have.status(204));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "15. Logout",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{base}}/api/auth/logout",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "logout"
+          ]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "senhaDemo",
+      "value": "Apnp@2026",
+      "description": "Senha das contas fictícias do seed de demonstração"
+    },
+    {
+      "key": "usuarioId",
+      "value": ""
+    },
+    {
+      "key": "cursoId",
+      "value": ""
+    }
+  ]
+}

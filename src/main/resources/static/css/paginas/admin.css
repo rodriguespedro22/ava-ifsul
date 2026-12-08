@@ -1,0 +1,23 @@
+/* Administração do site. */
+.tertiary-navigation { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding-bottom: 1rem; margin-bottom: 1rem; border-bottom: 1px solid var(--apnp-borda); }
+.tertiary-navigation h2 { font-size: 1.40625rem; margin: 0 auto 0 0; font-weight: 700; }
+.mform { max-width: 960px; }
+.mform .col-form-label label { font-weight: 400; }
+.mform .form-control, .mform .form-select { max-width: 30rem; }
+.mform textarea.form-control { max-width: 100%; width: 100%; }
+.mform .fdescription.required { font-size: .875rem; margin-top: .5rem; }
+.tabela-admin td, .tabela-admin th { vertical-align: middle; font-size: .9rem; }
+.tabela-admin .usuario-celula { display: flex; align-items: center; gap: .5rem; }
+.tabela-admin .usuario-celula img { width: 35px; height: 35px; border-radius: 50%; }
+.tabela-admin .acoes { white-space: nowrap; }
+.tabela-admin .acoes a, .tabela-admin .acoes button { color: var(--apnp-primaria); padding: 0 .35rem; background: none; border: 0; }
+.tabela-admin .acoes .excluir { color: #ca3120; }
+.course-category-listing { border: 1px solid var(--apnp-borda); border-radius: .5rem; }
+.course-category-listing .header { background: #f8f9fa; padding: .6rem .9rem; font-weight: 700; border-bottom: 1px solid var(--apnp-borda); border-radius: .5rem .5rem 0 0; }
+.course-category-listing .list-group-item { border-left: 0; border-right: 0; display: flex; align-items: center; gap: .5rem; }
+.course-category-listing .list-group-item:last-child { border-bottom: 0; border-radius: 0 0 .5rem .5rem; }
+.course-category-listing .list-group-item.active { background: #eaf5ec; color: inherit; border-color: var(--apnp-borda); font-weight: 700; }
+.course-category-listing .contagem { margin-left: auto; color: #6a737b; font-size: .8rem; }
+.course-category-listing .nome-curso { flex: 1; min-width: 0; }
+.course-category-listing .nome-curso small { display: block; color: #6a737b; }
+.mform .form-label-addon { margin-left: .25rem; }

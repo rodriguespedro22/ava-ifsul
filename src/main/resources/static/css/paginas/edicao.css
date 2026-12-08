@@ -1,0 +1,19 @@
+/* Modo de edição do curso (Moodle 5). */
+.menu-edicao { width: 32px; height: 32px; border-radius: .5rem; display: inline-flex; align-items: center; justify-content: center; }
+.menu-edicao:hover { background: #e9ecef; }
+.activity-grid .acoes-edicao { align-self: start; position: relative; z-index: 2; }
+.course-section-header .acoes-edicao { align-self: start; margin-top: .25rem; }
+.divider-adicionar { border-top: 1px dashed var(--apnp-borda); margin-top: .75rem; padding-top: .25rem; text-align: center; }
+.add-content, .add-section { color: var(--apnp-primaria); text-decoration: none; font-size: .9375rem; }
+.add-content:hover, .add-section:hover { text-decoration: underline; }
+.adicionar-secao { margin: 1rem 0 2rem; padding: .75rem; border: 1px dashed var(--apnp-borda); border-radius: 16px; }
+.seletor-atividades { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: .75rem; }
+.opcao-atividade { display: flex; flex-direction: column; align-items: center; gap: .5rem; padding: 1rem .5rem; background: #fff;
+    border: 1px solid var(--apnp-borda); border-radius: .75rem; text-align: center; font-size: .9rem; }
+.opcao-atividade:hover, .opcao-atividade:focus-visible { background: #eaf5ec; border-color: var(--apnp-primaria); }
+.opcao-atividade .activityiconcontainer { width: 52px; height: 52px; display: flex; align-items: center; justify-content: center; }
+.opcao-atividade .activityiconcontainer .icon { font-size: 2rem; width: auto; height: auto; }
+.mform-secao { font-size: 1.17rem; font-weight: 700; margin: 1.5rem 0 1rem; padding-bottom: .5rem; border-bottom: 1px solid var(--apnp-borda); }
+.mform-secao:first-child { margin-top: 0; }
+.modal .mform .form-control, .modal .mform .form-select { max-width: 30rem; }
+.modal .mform textarea.form-control { max-width: 100%; }
