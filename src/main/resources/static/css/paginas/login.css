@@ -7,7 +7,7 @@ body.pagelayout-login { background: var(--ground); }
 .login-form-col { display: flex; align-items: center; justify-content: center; padding: var(--s-32) var(--s-16); }
 .login-container { width: 100%; max-width: 380px; }
 .login-logo { margin-bottom: var(--s-32); }
-.login-logo img { height: 48px; width: auto; }
+.login-logo img { height: 56px; width: auto; max-width: 100%; }
 .login-heading { font-family: var(--font-display); font-weight: 400; font-size: var(--fs-32); line-height: 1.15; letter-spacing: -.01em; margin: 0 0 var(--s-8); color: var(--ink); }
 .login-sub { color: var(--muted); margin-bottom: var(--s-20); }
 .login-form .form-label { font-weight: 500; font-size: var(--fs-14); margin-bottom: var(--s-4); }

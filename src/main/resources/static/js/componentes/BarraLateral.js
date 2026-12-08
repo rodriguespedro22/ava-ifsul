@@ -31,17 +31,8 @@ const ICONES = {
 };
 
 function marca() {
-    const s = document.createElementNS(SVG, 'svg');
-    s.setAttribute('viewBox', '0 0 18 18');
-    s.setAttribute('width', '18');
-    s.setAttribute('height', '18');
-    s.setAttribute('aria-hidden', 'true');
-    for (const [x, y, w, h, cor] of [[1, 1, 7, 7, '#fff'], [1, 10, 7, 7, '#c8191e'], [10, 1, 7, 16, '#fff']]) {
-        const r = document.createElementNS(SVG, 'rect');
-        Object.entries({ x, y, width: w, height: h, rx: 1.5, fill: cor }).forEach(([k, v]) => r.setAttribute(k, v));
-        s.append(r);
-    }
-    return el('span', { class: 'barra-marca' }, s);
+    return el('span', { class: 'barra-marca' },
+        el('img', { src: '/img/ifsul-simbolo.svg', alt: '', width: '24', height: '32' }));
 }
 
 /** "[2026.2] TSI-4AN - Desenvolvimento X" → "Desenvolvimento X" (nome completo fica no title). */

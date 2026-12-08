@@ -300,8 +300,8 @@ html, body { overflow-x: clip; }
 .barra-ws:hover { color: var(--ink); }
 .barra-ws b { display: block; font-weight: 600; line-height: 1.2; }
 .barra-sub { display: block; color: var(--muted); font-size: var(--fs-12); font-weight: 400; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.barra-marca { width: 32px; height: 32px; border-radius: var(--r-8); background: var(--accent); display: grid; place-items: center; flex: none; }
-.barra-marca svg { display: block; }
+.barra-marca { width: 32px; height: 40px; display: grid; place-items: center; flex: none; }
+.barra-marca img { display: block; height: 32px; width: auto; }
 .barra-nav { display: flex; flex-direction: column; min-height: 0; }
 .barra-grupo { display: flex; flex-direction: column; }
 .barra-item {
