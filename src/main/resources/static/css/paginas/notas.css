@@ -1,30 +1,35 @@
 /* Livro de notas e participantes. */
-.tertiary-navigation { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding-bottom: 1rem; margin-bottom: 1rem; border-bottom: 1px solid var(--apnp-borda); }
-.tertiary-navigation h2 { font-size: 1.40625rem; margin: 0 auto 0 0; font-weight: 700; }
-.gradereport-grader { overflow-x: auto; border: 1px solid var(--apnp-borda); border-radius: .5rem; }
-.gradereport-grader table { margin: 0; white-space: nowrap; }
-.gradereport-grader th, .gradereport-grader td { padding: .6rem .75rem; vertical-align: middle; font-size: .9rem; }
-.gradereport-grader thead th { background: #f8f9fa; font-weight: 700; }
-.gradereport-grader .usuario-fixo { position: sticky; left: 0; background: #fff; z-index: 1; box-shadow: 1px 0 0 var(--apnp-borda); }
-.gradereport-grader thead .usuario-fixo { background: #f8f9fa; }
-.gradereport-grader td.nota { text-align: right; }
-.gradereport-grader .total { font-weight: 700; background: #f1f3f5; }
-.gradereport-grader tfoot td, .gradereport-grader tfoot th { background: #f8f9fa; font-weight: 700; }
-.gradereport-grader .item-ativ { display: inline-flex; align-items: center; gap: .35rem; }
-.gradereport-grader .item-ativ .icon { font-size: 1rem; }
-.user-grade th, .user-grade td { vertical-align: middle; font-size: .9rem; }
-.user-grade .level1 { font-weight: 700; background: #f8f9fa; }
-.user-grade .item-ativ { display: flex; align-items: center; gap: .5rem; }
-.user-grade .item-ativ .tipo { display: block; font-size: .75rem; color: #6a737b; }
-.user-grade .baggt { font-weight: 700; }
-.usuario-celula { display: flex; align-items: center; gap: .5rem; }
-.usuario-celula img { width: 35px; height: 35px; border-radius: 50%; }
-.initialbar { display: flex; flex-wrap: wrap; align-items: center; gap: .15rem; margin-bottom: .75rem; font-size: .875rem; }
-.initialbar .rotulo { font-weight: 700; margin-right: .5rem; min-width: 7rem; }
-.initialbar button { border: 0; background: none; color: var(--apnp-primaria); padding: .1rem .4rem; border-radius: .25rem; }
-.initialbar button.active { background: var(--apnp-primaria); color: #fff; }
-.resultados-usuarios { max-height: 240px; overflow-y: auto; border: 1px solid var(--apnp-borda); border-radius: .5rem; }
-.resultados-usuarios label { display: flex; gap: .5rem; align-items: center; padding: .4rem .6rem; cursor: pointer; margin: 0; }
-.resultados-usuarios label:hover { background: #f1f3f5; }
-.resultados-usuarios .email { color: #6a737b; font-size: .8rem; }
+.tertiary-navigation { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-8); padding-bottom: var(--s-16); margin-bottom: var(--s-16); border-bottom: 1px solid var(--rule); }
+.tertiary-navigation h2 { font-size: var(--fs-20); margin: 0 auto 0 0; font-weight: 600; }
+
+.gradereport-grader { overflow-x: auto; background: var(--panel); border-radius: var(--r-12); padding: var(--s-4); }
+.gradereport-grader table { margin: 0; white-space: nowrap; background: var(--raised); border-radius: var(--r-10); overflow: hidden; --bs-table-bg: transparent; }
+.gradereport-grader th, .gradereport-grader td { padding: var(--s-8) var(--s-12); vertical-align: middle; font-size: var(--fs-14); border-color: var(--rule); }
+.gradereport-grader thead th { background: var(--raised); font-weight: 500; color: var(--muted); font-size: var(--fs-12); text-transform: uppercase; letter-spacing: .04em; }
+.gradereport-grader tbody tr:hover > * { background: var(--ground); }
+.gradereport-grader .usuario-fixo { position: sticky; left: 0; background: var(--raised); z-index: 1; box-shadow: 1px 0 0 var(--rule); }
+.gradereport-grader td.nota, .gradereport-grader .total { text-align: right; font-variant-numeric: tabular-nums; }
+.gradereport-grader .total { font-weight: 600; background: var(--ground); }
+.gradereport-grader tfoot td, .gradereport-grader tfoot th { background: var(--ground); font-weight: 600; font-variant-numeric: tabular-nums; }
+.gradereport-grader .item-ativ { display: inline-flex; align-items: center; gap: var(--s-4); }
+.gradereport-grader .item-ativ .icon { font-size: 1rem; color: var(--muted); }
+
+.user-grade { font-variant-numeric: tabular-nums; }
+.user-grade th, .user-grade td { vertical-align: middle; font-size: var(--fs-14); border-color: var(--rule); }
+.user-grade .level1 { font-weight: 600; background: var(--panel); }
+.user-grade .item-ativ { display: flex; align-items: center; gap: var(--s-8); }
+.user-grade .item-ativ .tipo { display: block; font-size: var(--fs-12); color: var(--muted); }
+.user-grade .baggt { font-weight: 600; }
 .user-grade tbody th[scope="row"] { min-width: 240px; }
+
+.usuario-celula { display: flex; align-items: center; gap: var(--s-8); }
+.usuario-celula img { width: 32px; height: 32px; border-radius: 50%; }
+.initialbar { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; margin-bottom: var(--s-12); font-size: var(--fs-14); }
+.initialbar .rotulo { font-weight: 500; margin-right: var(--s-8); min-width: 7rem; color: var(--muted); }
+.initialbar button { border: 0; background: none; color: var(--accent-ink); padding: 2px var(--s-8); border-radius: var(--r-pill); min-height: 28px; }
+.initialbar button:hover { background: var(--hover); }
+.initialbar button.active { background: var(--ink); color: #fff; }
+.resultados-usuarios { max-height: 240px; overflow-y: auto; background: var(--raised); border: 1px solid var(--rule); border-radius: var(--r-10); }
+.resultados-usuarios label { display: flex; gap: var(--s-8); align-items: center; padding: 6px var(--s-12); cursor: pointer; margin: 0; }
+.resultados-usuarios label:hover { background: var(--hover); }
+.resultados-usuarios .email { color: var(--muted); font-size: var(--fs-12); }
