@@ -1,18 +1,29 @@
 /* Componentes compartilhados (toasts, modais, ícones de atividade, cartões de bloco). */
-.toast-wrapper { position: fixed; bottom: 0; left: 0; z-index: 1090; padding: 1rem; display: flex; flex-direction: column; gap: .5rem; max-width: 420px; }
-.toast { border: 0; border-radius: .5rem; box-shadow: 0 .25rem .75rem rgba(0, 0, 0, .1); width: auto; }
-.toast-sucesso { background: #d7e4d6; color: #1c411b; }
-.toast-erro { background: #f4d6d2; color: #6d1a11; }
+.toast-wrapper { position: fixed; bottom: 0; left: 0; z-index: 1090; padding: var(--s-16); display: flex; flex-direction: column; gap: var(--s-8); max-width: 420px; }
+.toast {
+    --bs-toast-font-size: var(--fs-14); --bs-toast-border-radius: var(--r-12);
+    border: 1px solid var(--rule); border-radius: var(--r-12); background: var(--raised); color: var(--ink);
+    box-shadow: 0 4px 16px rgba(23, 32, 26, .08); width: auto;
+}
+.toast-sucesso { background: var(--accent-tint); border-color: var(--accent-tint); color: #17582a; }
+.toast-erro { background: var(--alert-tint); border-color: var(--alert-tint); color: #8c1014; }
 .toast .toast-body .icon { font-size: 1.1rem; }
-.modal-content { border-radius: .6rem; }
-.modal-header { border-bottom: 1px solid var(--apnp-borda); }
-.modal-title { font-size: 1.40625rem; font-weight: 700; }
-.modal-backdrop.show { opacity: .5; }
+.modal {
+    --bs-modal-bg: var(--raised); --bs-modal-color: var(--ink); --bs-modal-border-width: 0; --bs-modal-border-radius: var(--r-12);
+    --bs-modal-inner-border-radius: var(--r-12); --bs-modal-header-border-color: var(--rule); --bs-modal-footer-border-color: var(--rule);
+    --bs-modal-padding: var(--s-20); --bs-modal-header-padding: var(--s-16) var(--s-20); --bs-modal-box-shadow: 0 16px 48px rgba(23, 32, 26, .18);
+}
+.modal-content { border: 0; border-radius: var(--r-12); box-shadow: var(--bs-modal-box-shadow); }
+.modal-header { border-bottom: 1px solid var(--rule); }
+.modal-footer { border-top: 1px solid var(--rule); gap: var(--s-8); }
+.modal-title { font-family: var(--font-sans); font-size: var(--fs-20); font-weight: 600; }
+.modal-backdrop { --bs-backdrop-bg: #17201a; --bs-backdrop-opacity: .4; }
+.modal-backdrop.show { opacity: .4; }
 
-/* Blocos (Linha do tempo, Calendário etc.) */
-.block.card { border: 1px solid var(--apnp-borda); border-radius: .5rem; margin-bottom: 1rem; }
-.block .card-body { padding: 1.25rem; }
-.block .card-title { font-size: 1.171875rem; font-weight: 700; margin-bottom: 1rem; }
+/* Blocos (Linha do tempo, Calendário etc.): painel tonal. */
+.block.card { background: var(--panel); border: 0; border-radius: var(--r-12); margin-bottom: var(--s-16); }
+.block .card-body { padding: var(--s-20); }
+.block .card-title { font-size: var(--fs-14); font-weight: 600; margin-bottom: var(--s-12); }
 
 /* Ícones de atividade (Moodle 5): o próprio glifo é colorido pela categoria ("purpose"). */
 .activityiconcontainer {

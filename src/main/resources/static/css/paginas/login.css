@@ -1,6 +1,6 @@
 /* pagelayout-login do Boost, medido no APNP. */
 body.pagelayout-login #page {
-    background: linear-gradient(to right, #f8f9fa, #dee2e6);
+    background: var(--ground);
     margin-top: 0; padding-top: 3rem !important; padding-left: 15px; padding-right: 15px; min-height: 100vh;
 }
 .pagelayout-login #page-content { display: flex; justify-content: center; }

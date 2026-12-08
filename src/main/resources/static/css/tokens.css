@@ -1,0 +1,71 @@
+/* Sistema visual AVA IFSul: tokens. Carregado logo depois do Bootstrap;
+   apnp.css e componentes.css aplicam estes valores sobre os componentes. */
+:root {
+    /* Cor */
+    --ground: #f4f6f3;
+    --panel: #eaeee8;
+    --raised: #fff;
+    --rule: #dfe4dc;
+    --ink: #17201a;
+    --muted: #5d6860;
+    --accent: #2f9e41;      /* verde: só ação e progresso */
+    --accent-ink: #1f7a30;  /* verde para texto/links (AA sobre ground e panel) */
+    --alert: #c8191e;       /* vermelho: só prazo e reprovação */
+    --hover: #e3e8e1;
+    --chip: #dde3da;
+    --alert-tint: #f7dedd;
+    --accent-tint: #dcebdf;
+
+    /* Tipografia */
+    --font-sans: "Onest", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-display: "Gloock", Georgia, serif;   /* só saudação/títulos >= 32px */
+    --fs-12: .75rem;
+    --fs-14: .875rem;
+    --fs-15: .9375rem;
+    --fs-20: 1.25rem;
+    --fs-32: 2rem;
+    --fs-44: 2.75rem;
+
+    /* Raios */
+    --r-8: 8px;
+    --r-10: 10px;
+    --r-12: 12px;
+    --r-pill: 999px;
+
+    /* Espaçamento */
+    --s-4: 4px;
+    --s-8: 8px;
+    --s-12: 12px;
+    --s-16: 16px;
+    --s-20: 20px;
+    --s-32: 32px;
+
+    /* Bootstrap remapeado */
+    --bs-body-font-family: var(--font-sans);
+    --bs-body-font-size: var(--fs-14);
+    --bs-body-color: var(--ink);
+    --bs-body-color-rgb: 23, 32, 26;
+    --bs-body-bg: var(--ground);
+    --bs-secondary-color: var(--muted);
+    --bs-border-color: var(--rule);
+    --bs-link-color: var(--accent-ink);
+    --bs-link-color-rgb: 31, 122, 48;
+    --bs-link-hover-color: var(--ink);
+    --bs-link-hover-color-rgb: 23, 32, 26;
+    --bs-primary: var(--accent);
+    --bs-primary-rgb: 47, 158, 65;
+    --bs-danger: var(--alert);
+    --bs-danger-rgb: 200, 25, 30;
+    --bs-border-radius: var(--r-8);
+    --bs-border-radius-sm: var(--r-8);
+    --bs-border-radius-lg: var(--r-12);
+}
+
+body {
+    font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums;
+    background: var(--ground);
+    color: var(--ink);
+}
+
+.titulo-display { font-family: var(--font-display); font-weight: 400; font-size: var(--fs-44); line-height: 1.1; letter-spacing: -.01em; }
