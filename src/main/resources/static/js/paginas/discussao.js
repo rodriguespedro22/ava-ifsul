@@ -6,6 +6,9 @@ import { el, htmlConfiavel, limpar, parametro } from '../util/dom.js';
 import { formatarDataMoodle } from '../util/datas.js';
 import { Layout } from '../componentes/Layout.js';
 import { montarAtividade } from './atividadeBase.js';
+import { corPessoa } from '../util/corPessoa.js';
+
+const estiloAvatar = (nome) => { const c = corPessoa(nome); return `background:${c.fundo};color:${c.texto}`; };
 
 /** Um post no estilo Moodle: avatar, assunto, "por Fulano - data", mensagem e ações. */
 function post(p, assunto, primeiro, aoResponder) {
@@ -14,7 +17,7 @@ function post(p, assunto, primeiro, aoResponder) {
     return el('article', { class: `forum-post-container${primeiro ? '' : ' indent'}`, id: `p${p.id}` },
         el('div', { class: 'forumpost' },
             el('div', { class: 'd-flex gap-3' },
-                el('span', { class: 'avatar-iniciais grande', 'aria-hidden': 'true' }, p.iniciais),
+                el('span', { class: 'avatar-iniciais grande', 'aria-hidden': 'true', style: estiloAvatar(p.autor) }, p.iniciais),
                 el('div', { class: 'flex-grow-1 min-w-0' },
                     el('h3', { class: 'h6 mb-0 fw-bold' }, primeiro ? assunto : `Re: ${assunto}`),
                     el('div', { class: 'mb-3 text-muted small' }, 'por ', el('strong', { class: 'text-body' }, p.autor), ` - ${formatarDataMoodle(p.criadaEm)}`),

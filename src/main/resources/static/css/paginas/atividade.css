@@ -1,0 +1,41 @@
+/* Telas de atividade (mod/**): cabeçalho comum, painéis tonais e tabelas em linhas. */
+.path-mod #page-header h1 { font-family: var(--font-display); font-weight: 400; font-size: var(--fs-32); line-height: 1.15; letter-spacing: -.01em; margin: 0; }
+.path-mod .page-header-image { display: none; }
+
+.path-mod #page-header .d-flex.align-items-center { flex-wrap: wrap; gap: var(--s-8); }
+
+/* Contexto acima do título: disciplina, tipo e status */
+.atv-contexto { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-8); margin: var(--s-8) 0; font-size: var(--fs-12); }
+.atv-disciplina { display: inline-flex; align-items: center; gap: 6px; border-radius: var(--r-pill); padding: 2px 10px; font-weight: 500; text-decoration: none; }
+.atv-disciplina:hover { text-decoration: underline; }
+.atv-ponto { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.atv-tipo { color: var(--muted); }
+.atv-status { border-radius: var(--r-pill); padding: 2px 10px; font-weight: 500; background: var(--chip); color: var(--ink); }
+.atv-status-ok { background: var(--accent-tint); color: var(--accent-ink); }
+.atv-status-alerta { background: var(--alert-tint); color: #9e1418; }
+
+/* Datas e descrição */
+.atv-cabecalho { background: var(--panel); border-radius: var(--r-12); padding: var(--s-16) var(--s-20); margin-bottom: var(--s-20); }
+.atv-cabecalho .atv-datas { display: flex; flex-wrap: wrap; gap: var(--s-8) var(--s-32); margin: 0; padding: 0; }
+.atv-cabecalho .atv-descricao { padding: 0; }
+.atv-data dt { font-size: var(--fs-12); font-weight: 400; color: var(--muted); }
+.atv-data dd { margin: 0; font-weight: 500; }
+.atv-cabecalho .atv-datas + .atv-descricao { border-top: 1px solid var(--rule); margin-top: var(--s-12); padding-top: var(--s-12); }
+.atv-descricao p:last-child { margin-bottom: 0; }
+
+/* Seções e tabelas dentro das telas de atividade */
+.path-mod #region-main h3, .path-mod #region-main h2.h3 { font-size: var(--fs-15); font-weight: 600; margin: var(--s-20) 0 var(--s-12); }
+.path-mod .generaltable { --bs-table-bg: transparent; --bs-table-striped-bg: transparent; background: var(--raised); border-radius: var(--r-10); overflow: hidden; border: 1px solid var(--rule); }
+.path-mod .generaltable.table-bordered > :not(caption) > * > * { border-width: 0; }
+.path-mod .generaltable th, .path-mod .generaltable td { padding: 10px 14px; border-bottom: 1px solid var(--rule); vertical-align: middle; }
+.path-mod .generaltable tr:last-child > * { border-bottom: 0; }
+.path-mod .generaltable tbody th { font-weight: 500; color: var(--muted); }
+.path-mod .generaltable thead th { font-size: var(--fs-12); font-weight: 500; color: var(--muted); background: var(--panel); }
+
+/* Arquivo e link */
+.path-mod-resource .resourceworkaround, .path-mod-url .urlworkaround { background: var(--panel); border-radius: var(--r-12); padding: var(--s-16) var(--s-20); }
+
+@media (max-width: 575.98px) {
+    .path-mod #page-header h1 { font-size: 1.625rem; }
+    .atv-cabecalho { padding: var(--s-12) var(--s-16); }
+}
