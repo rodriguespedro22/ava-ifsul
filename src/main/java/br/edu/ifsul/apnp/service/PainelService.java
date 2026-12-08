@@ -167,7 +167,9 @@ public class PainelService {
 
     private Optional<BigDecimal> notaDoAluno(Atividade a, Long alunoId) {
         if (a instanceof Tarefa) {
-            return envios.findByTarefaIdAndAlunoId(a.getId(), alunoId).map(Envio::getNota).filter(Objects::nonNull);
+            return envios.findByTarefaIdAndAlunoId(a.getId(), alunoId)
+                    .filter(e -> e.getStatus() == StatusEnvio.ENVIADO)
+                    .map(Envio::getNota).filter(Objects::nonNull);
         }
         return tentativas.findByQuestionarioIdAndAlunoIdOrderByNumero(a.getId(), alunoId).stream()
                 .filter(t -> t.getEstado() == EstadoTentativa.FINALIZADA && t.getNota() != null)

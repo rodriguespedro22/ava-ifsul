@@ -201,4 +201,14 @@ class PainelServiceTest {
         assertEquals(1, p.concluidas());
         assertEquals(2, p.total());
     }
+
+    @Test
+    void progresso_alunoNaoContaAtividadeOculta() {
+        cenario.tarefa("Visível", LocalDateTime.now().plusDays(5));
+        Sessao.como(cenario.prof);
+        atividades.criar(cenario.secaoId, AtividadeRequest.builder().tipo("TAREFA").titulo("Oculta").visivel(false)
+                .vencimento(LocalDateTime.now().plusDays(5)).notaMaxima(new BigDecimal("10")).build());
+        Sessao.como(aluno);
+        assertEquals(1, painel.progresso().get(0).total());
+    }
 }
