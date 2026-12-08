@@ -1,7 +1,7 @@
 {
   "info": {
-    "name": "APNP - Moodle Câmpus (clone)",
-    "description": "Fluxo do administrador: login, CRUD de usuário e curso, matrícula, participantes e exportação JSON/XML. Rode na ordem com o Runner. A sessão vai no cookie (o Postman guarda sozinho).",
+    "name": "AVA IFSul",
+    "description": "Fluxo do administrador: login, CRUD de usuário e curso, matrícula, participantes e exportação JSON/XML, mais os dois requests do painel (semana e progresso). Rode na ordem com o Runner. A sessão vai no cookie (o Postman guarda sozinho).",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
@@ -426,7 +426,73 @@
       ]
     },
     {
-      "name": "15. Logout",
+      "name": "15. Painel: semana",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base}}/api/painel/semana?inicio={{inicioSemana}}",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "api",
+            "painel",
+            "semana"
+          ],
+          "query": [
+            {
+              "key": "inicio",
+              "value": "{{inicioSemana}}"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200', () => pm.response.to.have.status(200));",
+              "pm.test('lista', () => pm.expect(pm.response.json()).to.be.an('array'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "16. Painel: progresso por disciplina",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base}}/api/painel/progresso",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "api",
+            "painel",
+            "progresso"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200', () => pm.response.to.have.status(200));",
+              "pm.test('lista', () => pm.expect(pm.response.json()).to.be.an('array'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "17. Logout",
       "request": {
         "method": "POST",
         "header": [],
@@ -461,6 +527,11 @@
     {
       "key": "cursoId",
       "value": ""
+    },
+    {
+      "key": "inicioSemana",
+      "value": "2026-12-07",
+      "description": "Data (AAAA-MM-DD) do primeiro dia dos 7 dias consultados em /painel/semana"
     }
   ]
 }
