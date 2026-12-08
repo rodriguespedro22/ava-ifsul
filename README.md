@@ -20,7 +20,7 @@ Propor uma versão melhorada do ambiente virtual APNP (Moodle 5.1, tema Boost) p
 | Back-end | Java 21, Spring Boot 4.1 (Web MVC, Data JPA, Validation), Lombok |
 | Banco | H2 em arquivo (padrão) ou MySQL 8 (perfil `mysql`) |
 | Front-end | HTML5 semântico, CSS3 e JavaScript puro (ES modules, `fetch`, `async/await`), sem framework |
-| Testes | JUnit 5 + Spring Boot Test (105 testes) e `node --test` (75 testes) |
+| Testes | JUnit 5 + Spring Boot Test (105 testes) e `node --test` (110 testes) |
 | Build | Gradle 9 (wrapper incluído) |
 
 ## API pública usada (Front-end III)
