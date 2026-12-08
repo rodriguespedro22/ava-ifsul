@@ -1,11 +1,14 @@
 package br.edu.ifsul.apnp.service;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import br.edu.ifsul.apnp.dto.envio.AvaliacaoRequest;
 import br.edu.ifsul.apnp.dto.envio.EnvioRequest;
 import br.edu.ifsul.apnp.dto.painel.EventoSemana;
 import br.edu.ifsul.apnp.dto.painel.ItemLinhaDoTempo;
+import br.edu.ifsul.apnp.dto.painel.ProgressoDisciplina;
 import br.edu.ifsul.apnp.dto.atividade.AtividadeRequest;
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -145,5 +148,57 @@ class PainelServiceTest {
         Sessao.como(aluno);
         envios.salvarMeuEnvio(id, new EnvioRequest("ok", List.of(), true));
         assertEquals("ENVIADA", painel.semana(LocalDate.now()).get(0).status());
+    }
+
+    @Test
+    void progresso_contaConcluidasPorDisciplina() {
+        LocalDateTime agora = LocalDateTime.now();
+        Long t1 = cenario.tarefa("T1", agora.plusDays(5));
+        Long t2 = cenario.tarefa("T2", agora.plusDays(6));
+        cenario.tarefa("T3", agora.plusDays(7));
+        cenario.questionario("Quiz", agora.plusDays(8));
+        Sessao.como(aluno);
+        envios.salvarMeuEnvio(t1, new EnvioRequest("a", List.of(), true));
+        envios.salvarMeuEnvio(t2, new EnvioRequest("b", List.of(), true));
+        Sessao.como(cenario.prof);
+        envios.avaliarAluno(t1, aluno.getId(), new AvaliacaoRequest(new BigDecimal("8"), null));
+        envios.avaliarAluno(t2, aluno.getId(), new AvaliacaoRequest(new BigDecimal("5"), null));
+        Sessao.como(aluno);
+
+        List<ProgressoDisciplina> lista = painel.progresso();
+        assertEquals(1, lista.size());
+        ProgressoDisciplina p = lista.get(0);
+        assertEquals(cenario.cursoId, p.cursoId());
+        assertEquals("Curso de Teste", p.nome());
+        assertEquals(cenario.prof.nomeCompleto(), p.professor());
+        assertEquals(2, p.concluidas());
+        assertEquals(4, p.total());
+        assertEquals(0, new BigDecimal("6.5").compareTo(p.media()));
+    }
+
+    @Test
+    void progresso_disciplinaSemAtividades_zeroSemMedia() {
+        Sessao.como(aluno);
+        ProgressoDisciplina p = painel.progresso().get(0);
+        assertEquals(0, p.concluidas());
+        assertEquals(0, p.total());
+        assertNull(p.media());
+    }
+
+    @Test
+    void progresso_professorVeFilaDeCorrecao() {
+        LocalDateTime agora = LocalDateTime.now();
+        Long t1 = cenario.tarefa("T1", agora.plusDays(5));
+        Usuario outro = cenario.aluno("outro");
+        Sessao.como(aluno);
+        envios.salvarMeuEnvio(t1, new EnvioRequest("a", List.of(), true));
+        Sessao.como(outro);
+        envios.salvarMeuEnvio(t1, new EnvioRequest("b", List.of(), true));
+        Sessao.como(cenario.prof);
+        envios.avaliarAluno(t1, aluno.getId(), new AvaliacaoRequest(new BigDecimal("7"), null));
+
+        ProgressoDisciplina p = painel.progresso().get(0);
+        assertEquals(1, p.concluidas());
+        assertEquals(2, p.total());
     }
 }

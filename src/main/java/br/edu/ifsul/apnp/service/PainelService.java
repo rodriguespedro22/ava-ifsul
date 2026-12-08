@@ -2,11 +2,14 @@ package br.edu.ifsul.apnp.service;
 
 import br.edu.ifsul.apnp.dto.painel.EventoSemana;
 import br.edu.ifsul.apnp.dto.painel.ItemLinhaDoTempo;
+import br.edu.ifsul.apnp.dto.painel.ProgressoDisciplina;
 import br.edu.ifsul.apnp.entity.Atividade;
 import br.edu.ifsul.apnp.entity.Curso;
+import br.edu.ifsul.apnp.entity.Envio;
 import br.edu.ifsul.apnp.entity.Matricula;
 import br.edu.ifsul.apnp.entity.Questionario;
 import br.edu.ifsul.apnp.entity.Tarefa;
+import br.edu.ifsul.apnp.entity.Tentativa;
 import br.edu.ifsul.apnp.entity.Usuario;
 import br.edu.ifsul.apnp.entity.enums.EstadoTentativa;
 import br.edu.ifsul.apnp.entity.enums.PapelCurso;
@@ -16,6 +19,8 @@ import br.edu.ifsul.apnp.repository.CursoRepository;
 import br.edu.ifsul.apnp.repository.EnvioRepository;
 import br.edu.ifsul.apnp.repository.MatriculaRepository;
 import br.edu.ifsul.apnp.repository.TentativaRepository;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.Clock;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -26,6 +31,8 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Objects;
+import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -111,6 +118,76 @@ public class PainelService {
         });
         itens.sort(Comparator.comparing(EventoSemana::quando));
         return itens;
+    }
+
+    /**
+     * Progresso por disciplina. Aluno: atividades concluídas / disponíveis e média das notas obtidas.
+     * Professor: envios corrigidos / envios recebidos (fila de correção) e média das notas lançadas.
+     */
+    public List<ProgressoDisciplina> progresso() {
+        Usuario u = acesso.atual();
+        LocalDateTime agora = LocalDateTime.now(clock);
+        List<ProgressoDisciplina> lista = new ArrayList<>();
+        cursosDo(u).forEach((curso, papel) -> {
+            boolean aluno = papel == PapelCurso.ALUNO;
+            List<Atividade> atividades = atividadesComPrazo(curso, aluno, agora);
+            int concluidas = 0;
+            int total = 0;
+            List<BigDecimal> notas = new ArrayList<>();
+            if (aluno) {
+                total = atividades.size();
+                for (Atividade a : atividades) {
+                    if (concluida(a, u.getId())) {
+                        concluidas++;
+                    }
+                    notaDoAluno(a, u.getId()).ifPresent(notas::add);
+                }
+            } else {
+                for (Atividade a : atividades) {
+                    if (!(a instanceof Tarefa)) {
+                        continue;
+                    }
+                    for (Envio e : envios.findByTarefaId(a.getId())) {
+                        if (e.getStatus() != StatusEnvio.ENVIADO) {
+                            continue;
+                        }
+                        total++;
+                        if (e.getNota() != null) {
+                            concluidas++;
+                            notas.add(e.getNota());
+                        }
+                    }
+                }
+            }
+            lista.add(new ProgressoDisciplina(curso.getId(), curso.getNomeCompleto(), professorDe(curso), concluidas, total,
+                    media(notas)));
+        });
+        return lista;
+    }
+
+    private Optional<BigDecimal> notaDoAluno(Atividade a, Long alunoId) {
+        if (a instanceof Tarefa) {
+            return envios.findByTarefaIdAndAlunoId(a.getId(), alunoId).map(Envio::getNota).filter(Objects::nonNull);
+        }
+        return tentativas.findByQuestionarioIdAndAlunoIdOrderByNumero(a.getId(), alunoId).stream()
+                .filter(t -> t.getEstado() == EstadoTentativa.FINALIZADA && t.getNota() != null)
+                .map(Tentativa::getNota)
+                .max(Comparator.naturalOrder());
+    }
+
+    private static BigDecimal media(List<BigDecimal> notas) {
+        if (notas.isEmpty()) {
+            return null;
+        }
+        BigDecimal soma = notas.stream().reduce(BigDecimal.ZERO, BigDecimal::add);
+        return soma.divide(BigDecimal.valueOf(notas.size()), 1, RoundingMode.HALF_UP);
+    }
+
+    private String professorDe(Curso curso) {
+        return matriculas.findByCursoId(curso.getId()).stream()
+                .filter(m -> m.getPapel() == PapelCurso.PROFESSOR)
+                .map(m -> m.getUsuario().nomeCompleto())
+                .findFirst().orElse(null);
     }
 
     private static boolean dentro(LocalDateTime data, LocalDateTime de, LocalDateTime ate) {
