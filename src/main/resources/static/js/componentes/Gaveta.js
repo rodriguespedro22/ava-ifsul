@@ -2,7 +2,7 @@ import { qs } from '../util/dom.js';
 
 const LARGURA_OVERLAY = 992;
 
-// Gaveta lateral do Boost (índice do curso à esquerda, blocos à direita).
+// Painéis secundários do conteúdo (índice do curso à esquerda, ao lado da barra lateral; blocos à direita).
 export class Gaveta {
     constructor(elemento, lado, chave) {
         this.elemento = elemento;
@@ -58,7 +58,7 @@ export class Gaveta {
     #ajustar() {
         const largo = window.innerWidth >= LARGURA_OVERLAY;
         this.pagina?.classList.toggle(`show-drawer-${this.lado}`, this.aberta && largo);
-        const algumaAberta = document.querySelector('.drawer.show:not(.drawer-primary)') || document.querySelector('.drawer-primary.show');
+        const algumaAberta = document.querySelector('.drawer.show');
         this.fundo.classList.toggle('show', Boolean(algumaAberta) && !largo);
         this.#sincronizar();
     }

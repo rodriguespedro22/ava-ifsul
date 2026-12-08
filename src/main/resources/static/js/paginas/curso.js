@@ -40,7 +40,7 @@ if (curso.erro) {
             Estado.erro(layout.regiao, erro.message, carregar);
         }
     }
-    // Modo de edição (Task 16): só para quem pode editar; os controles aparecem com o toggle da navbar.
+    // Modo de edição (Task 16): só para quem pode editar; os controles aparecem com o toggle do cabeçalho.
     if (layout.usuario.ehAdmin() || curso.ehProfessor()) new EditorSecao({ curso, conteudo, recarregar: carregar });
     await carregar();
     // Exposto para o modo de edição (Task 16) recarregar o conteúdo.

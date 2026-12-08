@@ -3,10 +3,10 @@ import { ESTADO } from '../estado.js';
 import { api } from '../api/ApiClient.js';
 import { Usuario } from '../modelos/Usuario.js';
 import { el, icone, limpar } from '../util/dom.js';
-import { Navbar } from './Navbar.js';
+import { BarraLateral } from './BarraLateral.js';
 import { Gaveta } from './Gaveta.js';
 
-// Monta a "casca" do tema Boost em volta do conteúdo de cada página.
+// Monta a "casca" de cada página: barra lateral (gaveta no celular) + conteúdo com trilha, título e abas.
 export class Layout {
     /**
      * @param {{ titulo: string, tituloAba?: string, trilha?: {texto, href?}[], abas?: {texto, href, ativa?}[], ativo?: string,
@@ -35,10 +35,11 @@ export class Layout {
         document.title = `${o.tituloAba ?? o.titulo} | ${CONFIG.site}`;
         document.body.className = ['theme', 'uses-drawers', 'jsenabled', o.classeBody, o.limitada ? 'limitedwidth' : ''].filter(Boolean).join(' ');
         const podeEditar = typeof o.podeEditar === 'function' ? o.podeEditar(this.usuario) : Boolean(o.podeEditar);
-        const navbar = new Navbar(this.usuario, { ativo: o.ativo, podeEditar });
+        const barra = new BarraLateral(this.usuario, { ativo: o.ativo });
+        this.barraLateral = barra;
 
         this.regiao = el('div', { id: 'region-main', role: 'main' }, el('span', { id: 'maincontent' }));
-        this.acoesCabecalho = el('div', { class: 'header-actions-container ms-auto' });
+        this.acoesCabecalho = el('div', { class: 'header-actions-container ms-auto' }, podeEditar ? this.#modoEdicao() : null);
         this.titulo = el('h1', { class: 'h2' }, o.titulo);
         const cabecalho = el('header', { id: 'page-header', class: 'header-maxwidth d-print-none' },
             el('div', { class: 'w-100' },
@@ -63,17 +64,10 @@ export class Layout {
                         this.regiao))),
             this.#rodape());
 
-        const primaria = navbar.gavetaPrimaria();
         limpar(document.body).append(
-            el('div', { id: 'page-wrapper', class: 'd-print-block' },
+            el('div', { id: 'page-wrapper', class: 'd-print-block com-barra-lateral' },
                 el('div', {}, el('a', { class: 'visually-hidden-focusable', href: '#maincontent' }, 'Ir para o conteúdo principal')),
-                navbar.elemento(), primaria, pagina));
-
-        // A gaveta primária (celular) e as gavetas de índice/blocos.
-        const gPrimaria = new Gaveta(primaria, 'primaria', 'primaria');
-        gPrimaria.fechar(false);
-        document.querySelectorAll('[data-gaveta="primaria"]').forEach((b) => b.addEventListener('click', () => gPrimaria.alternar()));
-        primaria.querySelector('[data-fechar]')?.addEventListener('click', () => gPrimaria.fechar());
+                ...barra.elementos(), pagina));
 
         if (o.gavetaIndice) {
             this.indice = el('div', { class: 'drawercontent drag-container' });
@@ -105,6 +99,19 @@ export class Layout {
             toggler.querySelector('button').addEventListener('click', () => this.gavetaBlocos.abrir());
             gaveta.querySelector('.drawertoggle').addEventListener('click', () => this.gavetaBlocos.fechar());
         }
+    }
+
+    #modoEdicao() {
+        const entrada = el('input', { type: 'checkbox', class: 'form-check-input', id: 'apnp-modo-edicao', role: 'switch', checked: ESTADO.modoEdicao });
+        entrada.addEventListener('change', () => {
+            ESTADO.modoEdicao = entrada.checked;
+            document.body.classList.toggle('editing', entrada.checked);
+            document.dispatchEvent(new CustomEvent('apnp:modo-edicao', { detail: entrada.checked }));
+        });
+        queueMicrotask(() => document.body.classList.toggle('editing', ESTADO.modoEdicao));
+        return el('form', { class: 'editmode-switch-form d-flex align-items-center', onsubmit: (e) => e.preventDefault() },
+            el('label', { class: 'me-2 mb-0', for: 'apnp-modo-edicao' }, 'Modo de edição'),
+            el('div', { class: 'form-check form-switch mb-0' }, entrada));
     }
 
     #trilha(itens) {
