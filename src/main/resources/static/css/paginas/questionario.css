@@ -31,20 +31,20 @@
 /* Navegação do questionário (gaveta direita) */
 .qn-progresso { font-size: var(--fs-12); color: var(--muted); margin: 0 0 var(--s-8); }
 .qn_buttons { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 var(--s-16); }
-.qnbutton { width: 36px; height: 36px; border: 1px solid #b9c3b5; border-radius: var(--r-8); background: var(--raised); display: grid; place-items: center;
+.qnbutton { width: 36px; height: 36px; border: 1px solid var(--rule-strong); border-radius: var(--r-8); background: var(--raised); display: grid; place-items: center;
     font-size: var(--fs-14); font-weight: 500; color: var(--ink); text-decoration: none; padding: 0; }
 .qnbutton:hover { background: var(--hover); }
 .qnbutton.answersaved { background: var(--chip); border-color: var(--chip); }
 .qnbutton.correct { background: var(--accent-tint); border-color: var(--accent-ink); color: var(--accent-ink); }
-.qnbutton.incorrect { background: var(--alert-tint); border-color: var(--alert); color: #9e1418; }
+.qnbutton.incorrect { background: var(--alert-tint); border-color: var(--alert); color: var(--alert-ink); }
 .qnbutton.thispage { background: var(--ink); border-color: var(--ink); color: #fff; }
 .qnbutton:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
 .endtestlink { font-weight: 500; }
-#quiz-timer { background: var(--alert-tint); color: #9e1418; border-radius: var(--r-pill); padding: 6px 12px; text-align: center; margin-bottom: var(--s-12); font-weight: 600; font-variant-numeric: tabular-nums; }
+#quiz-timer { background: var(--alert-tint); color: var(--alert-ink); border-radius: var(--r-pill); padding: 6px 12px; text-align: center; margin-bottom: var(--s-12); font-weight: 600; font-variant-numeric: tabular-nums; }
 #quiz-timer.alerta { background: var(--alert); color: #fff; }
 /* Resumo da tentativa */
 .resumo-contagem { color: var(--muted); }
-.resumo-estado { font-size: var(--fs-12); border-radius: var(--r-pill); padding: 2px 10px; background: var(--alert-tint); color: #9e1418; }
+.resumo-estado { font-size: var(--fs-12); border-radius: var(--r-pill); padding: 2px 10px; background: var(--alert-tint); color: var(--alert-ink); }
 .resumo-estado.salva { background: var(--chip); color: var(--ink); }
 /* Edição de questões */
 .lista-questoes { list-style: none; padding: 0; margin: 0; background: var(--raised); border: 1px solid var(--rule); border-radius: var(--r-12); overflow: hidden; }

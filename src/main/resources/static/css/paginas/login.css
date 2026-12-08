@@ -1,6 +1,6 @@
 /* Acesso: duas colunas — formulário à esquerda, painel tonal com a marca à direita. */
 body.pagelayout-login { background: var(--ground); }
-body.pagelayout-login #page.login-split {
+#page.login-split {
     display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     min-height: 100vh; padding: var(--s-16); gap: var(--s-16);
 }
@@ -30,7 +30,7 @@ body.pagelayout-login #page.login-split {
 .login-marca-texto { color: var(--muted); max-width: 36ch; font-size: var(--fs-15); }
 
 @media (max-width: 860px) {
-    body.pagelayout-login #page.login-split { grid-template-columns: 1fr; padding: var(--s-12); }
+    #page.login-split { grid-template-columns: 1fr; padding: var(--s-12); }
     .login-marca { order: -1; padding: var(--s-20); }
     .login-marca-titulo { font-size: var(--fs-32); }
     .login-form-col { padding: var(--s-16) var(--s-4); align-items: flex-start; }

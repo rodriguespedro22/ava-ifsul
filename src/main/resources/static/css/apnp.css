@@ -201,9 +201,10 @@ html, body { overflow-x: clip; }
 /* ---------- Página ---------- */
 #page {
     margin-top: var(--apnp-navbar-altura);
-    padding: 0 3rem;
     min-height: calc(100vh - var(--apnp-navbar-altura));
 }
+/* Recuo lateral só no layout com barra lateral (o acesso usa grade própria). */
+.com-barra-lateral #page { padding: 0 3rem; }
 @media (min-width: 900px) {
     .com-barra-lateral #page { margin-left: var(--barra-largura); }
     .com-barra-lateral .drawer.drawer-left.show { left: var(--barra-largura); }
@@ -220,15 +221,17 @@ html, body { overflow-x: clip; }
     .drawer-backdrop { display: none !important; }
 }
 @media (max-width: 767.98px) {
-    #page { padding: 0 1rem; }
+    .com-barra-lateral #page { padding: 0 1rem; }
 }
 .main-inner {
-    max-width: 100%; margin: 1.5rem auto 3rem; padding: 1.5rem .5rem; background: #fff; border-radius: .5rem;
+    max-width: 100%; margin: 1.5rem auto 3rem; padding: 1.5rem .5rem; background: var(--ground); border-radius: .5rem;
 }
 .limitedwidth .main-inner, .limitedwidth .header-maxwidth, .limitedwidth #page-footer { max-width: 830px; }
 .header-maxwidth { max-width: 1424px; margin: 0 auto; }
 .main-inner { max-width: 1424px; }
 #page-header { padding: 0 15px; }
+/* Título + "Modo de edição" quebram linha no celular em todas as páginas. */
+#page-header .w-100 > .d-flex.align-items-center { flex-wrap: wrap; gap: var(--s-8); }
 #page-navbar .breadcrumb { padding: .5rem 0; margin: 0; background: none; flex-wrap: wrap; }
 .breadcrumb-item + .breadcrumb-item::before { content: "/"; color: #6a737b; }
 .page-context-header { display: flex; flex-wrap: wrap; align-items: center; margin-bottom: .5rem; }
@@ -246,12 +249,6 @@ html, body { overflow-x: clip; }
 }
 .secondary-navigation .nav-tabs .nav-link.active { border-bottom-color: var(--apnp-primaria); background: none; color: #000; }
 .secondary-navigation .nav-tabs .nav-link:hover { background: rgba(0, 0, 0, .05); text-decoration: none; }
-
-/* Cabeçalho de atividade (datas) */
-.activity-header { background: var(--apnp-cinza-claro); border-radius: .5rem; padding: 0 1rem; margin: 0 0 1rem; }
-.activity-dates { padding: 1rem 0; }
-.activity-description { padding: 0 0 1rem; }
-.activity-header .activity-description:empty { display: none; }
 
 /* Tabelas Moodle */
 .generaltable { width: 100%; margin-bottom: 1rem; }

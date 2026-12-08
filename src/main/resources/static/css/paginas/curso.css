@@ -9,13 +9,12 @@
 .path-course-view .page-header-headings h1 {
     font-family: var(--font-display); font-weight: 400; font-size: var(--fs-32); line-height: 1.15; max-width: 28ch; letter-spacing: -.01em; color: var(--ink);
 }
-.path-course-view #page-header .w-100 > .d-flex.align-items-center { flex-wrap: wrap; gap: var(--s-8); }
 .path-course-view .header-actions-container { margin-left: 0 !important; }
 @media (min-width: 768px) { .path-course-view .header-actions-container { margin-left: auto !important; } }
 .path-course-view .page-context-header { flex-direction: column; align-items: flex-start; margin-bottom: 0; }
 .subtitulo-disciplina { color: var(--disc-texto, var(--muted)); font-size: var(--fs-15); margin: var(--s-8) 0 0; }
 @media (max-width: 767.98px) {
-    .path-course-view .page-header-headings h1 { font-size: 1.625rem; }
+    .path-course-view .page-header-headings h1 { font-size: var(--fs-26); }
     .path-course-view #page-header > .w-100 { padding: var(--s-12) var(--s-16) var(--s-16); }
 }
 

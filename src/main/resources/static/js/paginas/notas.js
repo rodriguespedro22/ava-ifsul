@@ -6,6 +6,9 @@ import { el, icone, limpar } from '../util/dom.js';
 import { formatarNota, intervalo, porcentagem } from '../util/notas.js';
 import { montarPaginaCurso } from './cursoBase.js';
 
+// Abaixo de 60% da nota máxima: destacada em vermelho.
+const reprovada = (nota, max) => nota != null && max > 0 && Number(nota) < 0.6 * max;
+
 function itemAtividade(coluna, comTipo = false) {
     const a = Atividade.de(coluna);
     const { classe, categoria } = a.icone();
@@ -31,7 +34,7 @@ function relatorioProfessor(alvo, rel) {
                 el('th', { class: 'usuario-fixo', scope: 'row' }, el('span', { class: 'usuario-celula' },
                     el('img', { src: '/img/avatar.svg', alt: '' }), el('a', { href: `/user/profile.html?id=${l.alunoId}` }, l.nome))),
                 el('td', {}, l.email),
-                ...rel.colunas.map((c) => el('td', { class: 'nota', title: l.feedbacks?.[c.id] ?? '' }, formatarNota(l.notas?.[c.id]))),
+                ...rel.colunas.map((c) => el('td', { class: `nota${reprovada(l.notas?.[c.id], c.notaMaxima) ? ' nota-reprovada' : ''}`, title: l.feedbacks?.[c.id] ?? '' }, formatarNota(l.notas?.[c.id]))),
                 el('td', { class: 'nota total' }, formatarNota(l.total))))),
             el('tfoot', {}, el('tr', {},
                 el('th', { class: 'usuario-fixo', scope: 'row' }, 'Média geral'),
@@ -57,7 +60,7 @@ function relatorioAluno(alvo, rel, curso) {
                     return el('tr', {},
                         el('th', { scope: 'row' }, itemAtividade(c, true)),
                         el('td', {}, peso(c.notaMaxima)),
-                        el('td', {}, formatarNota(nota)),
+                        el('td', { class: reprovada(nota, c.notaMaxima) ? 'nota-reprovada' : '' }, formatarNota(nota)),
                         el('td', {}, intervalo(c.notaMaxima)),
                         el('td', {}, porcentagem(nota, c.notaMaxima)),
                         el('td', {}, l.feedbacks?.[c.id] ?? ''),

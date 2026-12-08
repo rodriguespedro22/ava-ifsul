@@ -41,7 +41,7 @@
 .proximos-feriados li { font-size: .9rem; }
 
 /* ===== Painel novo (Início): saudação, contadores, semana, próximo passo, disciplinas, avisos ===== */
-.painel-novo #region-main, .painel-novo #topofscroll { background: transparent; box-shadow: none; border: 0; }
+.painel-novo #region-main { background: transparent; box-shadow: none; border: 0; }
 .painel-col { max-width: 1100px; margin: 0 auto; padding: 40px 0 64px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-16); font-variant-numeric: tabular-nums; }
 .painel-ola { grid-column: 1 / -1; margin-bottom: 18px; }
 .painel-titulo { font-family: var(--font-display); font-weight: 400; font-size: var(--fs-44); line-height: 1.1; letter-spacing: -.01em; color: var(--ink); margin: 0; text-wrap: balance; }

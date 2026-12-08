@@ -33,3 +33,15 @@
 .resultados-usuarios label { display: flex; gap: var(--s-8); align-items: center; padding: 6px var(--s-12); cursor: pointer; margin: 0; }
 .resultados-usuarios label:hover { background: var(--hover); }
 .resultados-usuarios .email { color: var(--muted); font-size: var(--fs-12); }
+
+/* Participantes: tabela em linhas sobre painel tonal, sem listras. */
+#participants { --bs-table-bg: transparent; --bs-table-striped-bg: transparent; --bs-table-hover-bg: var(--ground); background: var(--raised); border: 1px solid var(--rule); border-radius: var(--r-10); overflow: hidden; margin: 0; }
+#participants th, #participants td { padding: 10px 14px; border-top: 0; border-bottom: 1px solid var(--rule); vertical-align: middle; font-size: var(--fs-14); }
+#participants tbody tr:last-child > * { border-bottom: 0; }
+#participants thead th { font-size: var(--fs-12); font-weight: 500; color: var(--muted); background: var(--panel); white-space: nowrap; }
+#participants tbody th { font-weight: 500; }
+#participants .badge.bg-success { background: var(--accent-tint) !important; color: var(--accent-ink); font-weight: 500; border-radius: var(--r-pill); }
+[data-region="participant-count"] { color: var(--muted); font-size: var(--fs-14); }
+
+/* Nota abaixo de 60% do máximo */
+.nota-reprovada { color: var(--alert); font-weight: 600; }

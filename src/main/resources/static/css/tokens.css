@@ -15,6 +15,8 @@
     --chip: #dde3da;
     --alert-tint: #f7dedd;
     --accent-tint: #dcebdf;
+    --alert-ink: #9e1418;   /* vermelho para texto sobre --alert-tint (6.4:1) */
+    --rule-strong: #7d887b; /* borda de controle (tracejada etc.), >= 3:1 sobre raised e ground */
 
     /* Tipografia */
     --font-sans: "Onest", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -23,6 +25,7 @@
     --fs-14: .875rem;
     --fs-15: .9375rem;
     --fs-20: 1.25rem;
+    --fs-26: 1.625rem;
     --fs-32: 2rem;
     --fs-44: 2.75rem;
 

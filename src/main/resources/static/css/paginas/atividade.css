@@ -2,8 +2,6 @@
 .path-mod #page-header h1 { font-family: var(--font-display); font-weight: 400; font-size: var(--fs-32); line-height: 1.15; letter-spacing: -.01em; margin: 0; }
 .path-mod .page-header-image { display: none; }
 
-.path-mod #page-header .d-flex.align-items-center { flex-wrap: wrap; gap: var(--s-8); }
-
 /* Contexto acima do título: disciplina, tipo e status */
 .atv-contexto { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-8); margin: var(--s-8) 0; font-size: var(--fs-12); }
 .atv-disciplina { display: inline-flex; align-items: center; gap: 6px; border-radius: var(--r-pill); padding: 2px 10px; font-weight: 500; text-decoration: none; }
@@ -12,7 +10,7 @@
 .atv-tipo { color: var(--muted); }
 .atv-status { border-radius: var(--r-pill); padding: 2px 10px; font-weight: 500; background: var(--chip); color: var(--ink); }
 .atv-status-ok { background: var(--accent-tint); color: var(--accent-ink); }
-.atv-status-alerta { background: var(--alert-tint); color: #9e1418; }
+.atv-status-alerta { background: var(--alert-tint); color: var(--alert-ink); }
 
 /* Datas e descrição */
 .atv-cabecalho { background: var(--panel); border-radius: var(--r-12); padding: var(--s-16) var(--s-20); margin-bottom: var(--s-20); }
@@ -36,6 +34,6 @@
 .path-mod-resource .resourceworkaround, .path-mod-url .urlworkaround { background: var(--panel); border-radius: var(--r-12); padding: var(--s-16) var(--s-20); }
 
 @media (max-width: 575.98px) {
-    .path-mod #page-header h1 { font-size: 1.625rem; }
+    .path-mod #page-header h1 { font-size: var(--fs-26); }
     .atv-cabecalho { padding: var(--s-12) var(--s-16); }
 }

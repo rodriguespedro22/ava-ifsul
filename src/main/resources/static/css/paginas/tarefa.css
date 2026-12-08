@@ -2,7 +2,7 @@
 .submissionsummarytable table, .feedback table, .gradingsummarytable table { margin-bottom: 0; }
 .submissionsummarytable th, .feedback th, .gradingsummarytable th { width: 34%; }
 .generaltable td.submissionstatussubmitted, .generaltable td.submissiongraded, .generaltable td.earlysubmission { background-color: var(--accent-tint) !important; color: var(--accent-ink); font-weight: 500; }
-.generaltable td.overdue, .generaltable td.latesubmission { background-color: var(--alert-tint) !important; color: #9e1418; font-weight: 500; }
+.generaltable td.overdue, .generaltable td.latesubmission { background-color: var(--alert-tint) !important; color: var(--alert-ink); font-weight: 500; }
 .generaltable td.submissionstatusdraft { background-color: var(--panel) !important; }
 .box.boxaligncenter { margin: 0 auto; padding-top: 0 !important; }
 .texto-envio { white-space: pre-wrap; background: var(--ground); border-radius: var(--r-8); padding: var(--s-12); }
@@ -11,7 +11,7 @@
 .arquivos-envio .icon { color: var(--muted); }
 
 /* Gerenciador de arquivos: área de arrastar e soltar sempre visível */
-.filemanager { border: 2px dashed #b9c3b5; border-radius: var(--r-12); background: var(--raised); }
+.filemanager { border: 2px dashed var(--rule-strong); border-radius: var(--r-12); background: var(--raised); }
 .filemanager .fp-toolbar { display: flex; gap: var(--s-8); padding: var(--s-8) var(--s-12); border-bottom: 1px solid var(--rule); }
 .filemanager .fp-area { min-height: 160px; padding: var(--s-16); display: flex; flex-direction: column; justify-content: center; }
 .filemanager .dndupload-message { display: flex; flex-direction: column; align-items: center; gap: var(--s-4); text-align: center; color: var(--muted); }
