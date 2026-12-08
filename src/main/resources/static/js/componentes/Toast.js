@@ -1,4 +1,5 @@
 import { el, icone } from '../util/dom.js';
+import { comSaida } from './Modal.js';
 
 // Notificações temporárias (como os toasts do Moodle, no canto inferior).
 export class Toast {
@@ -18,7 +19,7 @@ export class Toast {
             el('div', { class: 'toast-body d-flex align-items-center' },
                 icone(tipo === 'erro' ? 'fa-circle-exclamation' : 'fa-circle-check'),
                 el('span', { class: 'flex-grow-1' }, texto), fechar));
-        const remover = () => toast.remove();
+        const remover = () => { if (toast.isConnected && !toast.classList.contains('saindo')) comSaida([toast]); };
         fechar.addEventListener('click', remover);
         Toast.#area().append(toast);
         setTimeout(remover, duracao);

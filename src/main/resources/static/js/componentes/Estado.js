@@ -2,10 +2,13 @@ import { el, icone, limpar } from '../util/dom.js';
 
 // Estados de carregando / erro / vazio (requisito de interatividade do Front-end III).
 export class Estado {
-    static carregando(alvo, texto = 'Carregando...') {
-        limpar(alvo).append(el('div', { class: 'estado-carregando', role: 'status' },
-            el('span', { class: 'spinner-border spinner-border-sm text-secondary me-2', 'aria-hidden': 'true' }),
-            el('span', {}, texto)));
+    /** Esqueleto tonal no lugar do conteúdo; o texto fica só para leitores de tela. */
+    static carregando(alvo, texto = 'Carregando...', linhas = 3) {
+        const barras = Array.from({ length: linhas }, () => el('span', { class: 'esqueleto-linha' }));
+        limpar(alvo).append(el('div', { class: 'esqueleto', role: 'status', 'aria-busy': 'true' },
+            el('span', { class: 'visually-hidden' }, texto),
+            el('span', { class: 'esqueleto-bloco', 'aria-hidden': 'true' }),
+            ...barras.map((b) => { b.setAttribute('aria-hidden', 'true'); return b; })));
     }
 
     static erro(alvo, mensagem, tentarDeNovo = null) {

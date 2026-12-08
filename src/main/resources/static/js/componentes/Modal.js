@@ -19,6 +19,7 @@ export class Modal {
     }
 
     abrir() {
+        this.fechado = false;
         document.body.append(this.fundo, this.dialogo);
         document.body.classList.add('modal-open');
         document.addEventListener('keydown', this.teclado);
@@ -28,8 +29,13 @@ export class Modal {
     }
 
     fechar(valor) {
-        this.fundo.remove();
-        this.dialogo.remove();
+        if (this.fechado) return;
+        this.fechado = true;
+        const fundo = this.fundo;
+        const dialogo = this.dialogo;
+        // Libera os ids (modal-titulo, modal-form) para um modal aberto logo em seguida.
+        dialogo.querySelectorAll('[id]').forEach((e) => e.removeAttribute('id'));
+        comSaida([fundo, dialogo]);
         document.body.classList.remove('modal-open');
         document.removeEventListener('keydown', this.teclado);
         this.resolver?.(valor);
@@ -123,6 +129,14 @@ export class Modal {
         }
         return dados;
     }
+}
+
+/** Remove os elementos depois da animação de saída (ou na hora, se o usuário pediu menos movimento). */
+export function comSaida(elementos, duracao = 160) {
+    const anima = globalThis.matchMedia?.('(prefers-reduced-motion: no-preference)').matches;
+    if (!anima) { elementos.forEach((e) => e.remove()); return; }
+    elementos.forEach((e) => e.classList.add('saindo'));
+    setTimeout(() => elementos.forEach((e) => e.remove()), duracao);
 }
 
 export { limpar };

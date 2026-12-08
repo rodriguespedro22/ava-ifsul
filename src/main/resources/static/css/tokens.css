@@ -43,6 +43,13 @@
     --s-20: 20px;
     --s-32: 32px;
 
+    /* Movimento (usado só dentro de prefers-reduced-motion: no-preference) */
+    --dur-curta: 150ms;
+    --dur-media: 250ms;
+    --dur-longa: 400ms;
+    --ease-saida: cubic-bezier(.2, .7, .2, 1);
+    --ease-entrada: cubic-bezier(.4, 0, 1, 1);
+
     /* Bootstrap remapeado */
     --bs-body-font-family: var(--font-sans);
     --bs-body-font-size: var(--fs-14);
@@ -73,3 +80,47 @@
 }
 
 .titulo-display { font-family: var(--font-display); font-weight: 400; font-size: var(--fs-44); line-height: 1.1; letter-spacing: -.01em; }
+
+/* Esqueleto tonal: blocos no tom do painel enquanto os dados chegam (estático sem movimento). */
+.esqueleto { display: grid; gap: var(--s-12); padding: var(--s-16) 0; }
+.esqueleto-linha { height: 14px; border-radius: var(--r-8); background: var(--chip); }
+.esqueleto-linha:nth-child(3n + 1) { width: 92%; }
+.esqueleto-linha:nth-child(3n + 2) { width: 76%; }
+.esqueleto-linha:nth-child(3n) { width: 58%; }
+.saindo { pointer-events: none; }
+.esqueleto-bloco { height: 56px; border-radius: var(--r-10); background: var(--panel); }
+
+/* Todo movimento do sistema vive aqui dentro: quem pede menos movimento não vê nenhum. */
+@media (prefers-reduced-motion: no-preference) {
+    @keyframes entra-sobe { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    @keyframes modal-entra { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
+    @keyframes modal-sai { to { opacity: 0; transform: translateY(4px) scale(.98); } }
+    @keyframes fundo-entra { from { opacity: 0; } }
+    @keyframes fundo-sai { to { opacity: 0; } }
+    @keyframes toast-entra { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    @keyframes toast-sai { to { opacity: 0; transform: translateX(-8px); } }
+    @keyframes esqueleto-pulsa { 50% { opacity: .55; } }
+
+    /* Entrada escalonada dos painéis da área principal */
+    #region-main > :not(#maincontent) { animation: entra-sobe var(--dur-longa) var(--ease-saida) both; }
+    #region-main > :nth-child(3) { animation-delay: 40ms; }
+    #region-main > :nth-child(4) { animation-delay: 80ms; }
+    #region-main > :nth-child(5) { animation-delay: 120ms; }
+    #region-main > :nth-child(n + 6) { animation-delay: 160ms; }
+
+    /* Modal e toast: entrada e saída curtas */
+    .modal.show .modal-dialog { animation: modal-entra var(--dur-media) var(--ease-saida) both; }
+    .modal-backdrop.show { animation: fundo-entra var(--dur-media) ease both; }
+    .modal.saindo .modal-dialog { animation: modal-sai var(--dur-curta) var(--ease-entrada) both; }
+    .modal-backdrop.saindo { animation: fundo-sai var(--dur-curta) ease both; }
+    .toast { animation: toast-entra var(--dur-media) var(--ease-saida) both; }
+    .toast.saindo { animation: toast-sai var(--dur-curta) var(--ease-entrada) both; }
+
+    /* Esqueleto respira devagar (ciclo de 500ms alternado) */
+    .esqueleto-linha, .esqueleto-bloco { animation: esqueleto-pulsa 500ms ease-in-out infinite alternate; }
+    .esqueleto > :nth-child(2n) { animation-delay: 120ms; }
+
+    /* Retorno de toque em botões e links de linha */
+    .btn { transition: background-color var(--dur-curta) ease, border-color var(--dur-curta) ease, color var(--dur-curta) ease, transform var(--dur-curta) ease; }
+    .btn:active:not(:disabled) { transform: scale(.98); }
+}
