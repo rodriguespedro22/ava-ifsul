@@ -5,7 +5,8 @@ import { EditorSecao } from '../componentes/EditorSecao.js';
 import { Estado } from '../componentes/Estado.js';
 import { api } from '../api/ApiClient.js';
 import { Curso } from '../modelos/Curso.js';
-import { parametro } from '../util/dom.js';
+import { el, parametro } from '../util/dom.js';
+import { corDisciplina } from '../util/coresDisciplina.js';
 import { abasCurso, trilhaCurso } from './abasCurso.js';
 
 // Requisito 5: página do curso (course/view.html?id=).
@@ -26,6 +27,13 @@ if (curso.erro) {
         podeEditar: (u) => u.ehAdmin() || curso.ehProfessor(),
         classeBody: `format-topics path-course path-course-view pagelayout-course course-${curso.id}`,
     });
+    // Cabeçalho com a tinta da disciplina e título em Gloock (ver curso.css).
+    const cor = corDisciplina(curso.id);
+    document.body.style.setProperty('--disc-fundo', cor.fundo);
+    document.body.style.setProperty('--disc-texto', cor.texto);
+    document.body.style.setProperty('--disc-ponto', cor.ponto);
+    const sub = [curso.categoriaCurta?.(), curso.nomeBreve].filter(Boolean).join(' · ');
+    if (sub) layout.titulo.after(el('p', { class: 'subtitulo-disciplina' }, sub));
     const conteudo = new ConteudoCurso(layout.regiao, { curso });
     const indice = new IndiceCurso(layout.indice, { aoNavegar: () => { if (window.innerWidth < 992) layout.gavetaIndice.fechar(); } });
 

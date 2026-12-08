@@ -1,0 +1,33 @@
+/* Gestão de disciplinas e categorias (course/management.html) e formulário de curso (course/edit.html). */
+.gestao-cursos .course-category-listing { background: var(--panel); border: 0; border-radius: var(--r-12); padding: var(--s-12); }
+.gestao-cursos .course-category-listing .header { background: none; border: 0; padding: var(--s-4) var(--s-8) var(--s-12); font-weight: 600; font-size: var(--fs-14); }
+.gestao-cursos .list-group { gap: var(--s-8); --bs-list-group-bg: transparent; }
+.gestao-cursos .course-category-listing .list-group-item {
+    display: flex; align-items: center; gap: var(--s-12); min-height: 52px; padding: var(--s-8) 14px;
+    background: var(--ground); border: 1px solid var(--chip); border-radius: var(--r-10); color: var(--ink);
+}
+.gestao-cursos .course-category-listing .list-group-item:last-child { border-radius: var(--r-10); border-bottom: 1px solid var(--chip); }
+.gestao-cursos .list-group-item-action:hover { background: var(--raised); }
+.gestao-cursos .list-group-item.active { background: var(--raised); border-color: var(--accent-ink); color: var(--ink); font-weight: 500; }
+.gestao-cursos .list-group-item .icon { color: var(--muted); }
+.gestao-cursos .contagem { margin-left: auto; font-size: var(--fs-12); background: var(--chip); color: var(--muted); border-radius: var(--r-pill); padding: 2px 10px; }
+.gestao-cursos .tabela-admin { min-height: 63px; }
+.gestao-cursos .nome-curso { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.gestao-cursos .nome-curso a { color: var(--ink); font-weight: 500; text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gestao-cursos .nome-curso a:hover { text-decoration: underline; }
+.gestao-cursos .nome-curso small { color: var(--muted); font-size: var(--fs-12); }
+.gestao-cursos .tabela-admin .acoes { display: flex; gap: var(--s-4); flex: none; }
+.gestao-cursos .tabela-admin .acoes a, .gestao-cursos .tabela-admin .acoes button {
+    width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; border-radius: var(--r-8); color: var(--muted); padding: 0;
+}
+.gestao-cursos .tabela-admin .acoes a:hover, .gestao-cursos .tabela-admin .acoes button:hover { background: var(--hover); color: var(--ink); }
+.gestao-cursos .tabela-admin .acoes .excluir:hover { color: var(--alert); }
+.gestao-cursos .tabela-admin .acoes .icon { margin: 0; }
+.painel-form-curso { background: var(--panel); border-radius: var(--r-12); padding: var(--s-20); }
+@media (max-width: 575.98px) {
+    .painel-form-curso, .gestao-cursos .course-category-listing { padding: var(--s-12); }
+    .gestao-cursos .tabela-admin { flex-wrap: wrap; }
+    .gestao-cursos .nome-curso { flex-basis: 100%; }
+    .gestao-cursos .nome-curso a { white-space: normal; }
+}
+@media (prefers-reduced-motion: no-preference) { .gestao-cursos .list-group-item { transition: background .15s, border-color .15s; } }
