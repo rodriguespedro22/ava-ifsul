@@ -118,7 +118,7 @@ public class QuestionarioService {
 
     // ---------- Tentativas (aluno) ----------
 
-    @Transactional(readOnly = true)
+    /** Não é somente leitura: uma tentativa cujo prazo já passou é finalizada ao ser lida. */
     public ResumoResponse resumo(Long questionarioId) {
         Questionario q = questionario(questionarioId);
         Usuario u = acesso.atual();
@@ -128,6 +128,7 @@ public class QuestionarioService {
             throw new AcessoNegadoException("Esta atividade não está disponível");
         }
         List<Tentativa> minhas = minhas0;
+        minhas.stream().filter(t -> t.getEstado() == EstadoTentativa.EM_ANDAMENTO && expirou(t)).forEach(this::fechar);
         BigDecimal melhor = minhas.stream().map(Tentativa::getNota).filter(Objects::nonNull).max(Comparator.naturalOrder()).orElse(null);
         Long emAndamento = minhas.stream().filter(t -> t.getEstado() == EstadoTentativa.EM_ANDAMENTO).map(Tentativa::getId).findFirst().orElse(null);
         String motivo = motivoBloqueio(q, minhas.size(), emAndamento != null);

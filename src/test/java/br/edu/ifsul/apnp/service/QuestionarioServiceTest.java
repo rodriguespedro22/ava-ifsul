@@ -11,6 +11,7 @@ import br.edu.ifsul.apnp.dto.questionario.AlternativaDto;
 import br.edu.ifsul.apnp.dto.questionario.QuestaoRequest;
 import br.edu.ifsul.apnp.dto.questionario.QuestaoResponse;
 import br.edu.ifsul.apnp.dto.questionario.RespostaRequest;
+import br.edu.ifsul.apnp.dto.questionario.ResumoResponse;
 import br.edu.ifsul.apnp.dto.questionario.RevisaoResponse;
 import br.edu.ifsul.apnp.dto.questionario.TentativaResponse;
 import br.edu.ifsul.apnp.entity.Tentativa;
@@ -139,6 +140,26 @@ class QuestionarioServiceTest {
         Tentativa depois = tentativas.findById(t).orElseThrow();
         assertEquals(EstadoTentativa.FINALIZADA, depois.getEstado());
         assertEquals(0, new BigDecimal("5.00").compareTo(depois.getNota()), "conta só o que foi salvo antes do prazo");
+    }
+
+    @Test
+    void resumo_tentativaExpirada_apareceFinalizada() {
+        Long q = questionario(LocalDateTime.now().minusDays(1), LocalDateTime.now().plusDays(1), 2, 1);
+        QuestaoResponse q1 = questao(q, "Q1");
+        questao(q, "Q2");
+        Sessao.como(aluno);
+        Long t = service.iniciar(q).id();
+        service.responder(t, new RespostaRequest(q1.id(), alternativa(q1, true)));
+        Tentativa ent = tentativas.findById(t).orElseThrow();
+        ent.setIniciadaEm(LocalDateTime.now().minusMinutes(5));
+        tentativas.saveAndFlush(ent);
+
+        ResumoResponse resumo = service.resumo(q);
+
+        assertEquals(null, resumo.emAndamentoId(), "não há mais tentativa em andamento");
+        assertEquals("FINALIZADA", resumo.tentativas().get(0).estado());
+        assertEquals(0, new BigDecimal("5.00").compareTo(resumo.tentativas().get(0).nota()), "nota só do que foi salvo antes do prazo");
+        assertEquals(EstadoTentativa.FINALIZADA, tentativas.findById(t).orElseThrow().getEstado(), "finalização foi persistida");
     }
 
     @Test

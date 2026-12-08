@@ -8,6 +8,7 @@ import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.Index;
 import jakarta.persistence.Inheritance;
 import jakarta.persistence.InheritanceType;
 import jakarta.persistence.JoinColumn;
@@ -24,7 +25,11 @@ import lombok.Setter;
  * é uma subclasse, guardada na mesma tabela e diferenciada pela coluna "tipo".
  */
 @Entity
-@Table(name = "atividades")
+@Table(name = "atividades", indexes = {
+        @Index(name = "idx_atividades_secao_ordem", columnList = "secao_id, ordem"),
+        @Index(name = "idx_atividades_vencimento", columnList = "vencimento"),
+        @Index(name = "idx_atividades_fechamento", columnList = "fechamento")
+})
 @Inheritance(strategy = InheritanceType.SINGLE_TABLE)
 @DiscriminatorColumn(name = "tipo", discriminatorType = DiscriminatorType.STRING, length = 20)
 @Getter

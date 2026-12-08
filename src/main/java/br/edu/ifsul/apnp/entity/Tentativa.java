@@ -11,7 +11,8 @@ import lombok.Setter;
 import br.edu.ifsul.apnp.entity.enums.EstadoTentativa;
 
 @Entity
-@Table(name = "tentativas")
+@Table(name = "tentativas", indexes = @Index(name = "idx_tentativas_questionario_aluno_estado",
+        columnList = "questionario_id, aluno_id, estado"))
 @Getter
 @Setter
 @NoArgsConstructor
