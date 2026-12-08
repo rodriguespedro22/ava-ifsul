@@ -1,7 +1,9 @@
 package br.edu.ifsul.apnp.controller;
 
+import br.edu.ifsul.apnp.dto.painel.EventoSemana;
 import br.edu.ifsul.apnp.dto.painel.ItemLinhaDoTempo;
 import br.edu.ifsul.apnp.service.PainelService;
+import java.time.LocalDate;
 import java.time.YearMonth;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
@@ -27,5 +29,10 @@ public class PainelController {
     @GetMapping("/eventos")
     public List<ItemLinhaDoTempo> eventos(@RequestParam YearMonth mes) {
         return service.eventos(mes);
+    }
+
+    @GetMapping("/semana")
+    public List<EventoSemana> semana(@RequestParam LocalDate inicio) {
+        return service.semana(inicio);
     }
 }

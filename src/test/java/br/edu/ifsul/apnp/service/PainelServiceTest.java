@@ -4,7 +4,11 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import br.edu.ifsul.apnp.dto.envio.EnvioRequest;
+import br.edu.ifsul.apnp.dto.painel.EventoSemana;
 import br.edu.ifsul.apnp.dto.painel.ItemLinhaDoTempo;
+import br.edu.ifsul.apnp.dto.atividade.AtividadeRequest;
+import java.math.BigDecimal;
+import java.time.LocalDate;
 import br.edu.ifsul.apnp.entity.Usuario;
 import br.edu.ifsul.apnp.support.CenarioCurso;
 import br.edu.ifsul.apnp.support.DadosTeste;
@@ -28,6 +32,7 @@ class PainelServiceTest {
     @Autowired CenarioCurso cenario;
     @Autowired PainelService painel;
     @Autowired EnvioService envios;
+    @Autowired AtividadeService atividades;
 
     Usuario aluno;
 
@@ -90,5 +95,55 @@ class PainelServiceTest {
         Sessao.como(aluno);
         List<ItemLinhaDoTempo> itens = painel.eventos(YearMonth.of(2026, 12));
         assertEquals(List.of("Dezembro"), titulos(itens));
+    }
+
+    private List<String> titulosSemana(List<EventoSemana> itens) {
+        return itens.stream().map(EventoSemana::titulo).toList();
+    }
+
+    @Test
+    void semana_trazEventosDosSeteDias() {
+        LocalDate seg = LocalDate.now().plusDays(30);
+        cenario.tarefa("Dentro", seg.plusDays(6).atTime(23, 59));
+        cenario.tarefa("Fora", seg.plusDays(7).atTime(0, 1));
+        cenario.tarefa("Antes", seg.minusDays(1).atTime(23, 59));
+        Sessao.como(aluno);
+        assertEquals(List.of("Dentro"), titulosSemana(painel.semana(seg)));
+    }
+
+    @Test
+    void semana_atravessaViradaDeAno() {
+        cenario.tarefa("Dezembro", LocalDateTime.of(2027, 12, 30, 10, 0));
+        cenario.tarefa("Janeiro", LocalDateTime.of(2028, 1, 3, 10, 0));
+        Sessao.como(aluno);
+        assertEquals(List.of("Dezembro", "Janeiro"), titulosSemana(painel.semana(LocalDate.of(2027, 12, 29))));
+    }
+
+    @Test
+    void semana_ignoraAtividadeNaoLiberada() {
+        LocalDate hoje = LocalDate.now();
+        Sessao.como(cenario.prof);
+        atividades.criar(cenario.secaoId, AtividadeRequest.builder().tipo("TAREFA").titulo("Oculta").visivel(false)
+                .vencimento(hoje.plusDays(1).atTime(23, 59)).notaMaxima(new BigDecimal("10")).build());
+        Sessao.como(aluno);
+        assertEquals(List.of(), titulosSemana(painel.semana(hoje)));
+    }
+
+    @Test
+    void semana_marcaVencendoQuandoPrazoHojeSemEnvio() {
+        LocalDateTime fim = LocalDate.now().atTime(23, 59, 59);
+        cenario.tarefa("Hoje", fim);
+        Sessao.como(aluno);
+        EventoSemana e = painel.semana(LocalDate.now()).get(0);
+        assertEquals("VENCENDO", e.status());
+        assertEquals("PRAZO", e.marco());
+    }
+
+    @Test
+    void semana_marcaEnviada() {
+        Long id = cenario.tarefa("Feita", LocalDate.now().plusDays(2).atTime(23, 59));
+        Sessao.como(aluno);
+        envios.salvarMeuEnvio(id, new EnvioRequest("ok", List.of(), true));
+        assertEquals("ENVIADA", painel.semana(LocalDate.now()).get(0).status());
     }
 }

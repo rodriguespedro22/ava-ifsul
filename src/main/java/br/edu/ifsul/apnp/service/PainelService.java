@@ -1,5 +1,6 @@
 package br.edu.ifsul.apnp.service;
 
+import br.edu.ifsul.apnp.dto.painel.EventoSemana;
 import br.edu.ifsul.apnp.dto.painel.ItemLinhaDoTempo;
 import br.edu.ifsul.apnp.entity.Atividade;
 import br.edu.ifsul.apnp.entity.Curso;
@@ -16,6 +17,7 @@ import br.edu.ifsul.apnp.repository.EnvioRepository;
 import br.edu.ifsul.apnp.repository.MatriculaRepository;
 import br.edu.ifsul.apnp.repository.TentativaRepository;
 import java.time.Clock;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.YearMonth;
 import java.util.ArrayList;
@@ -83,6 +85,46 @@ public class PainelService {
         });
         itens.sort(Comparator.comparing(ItemLinhaDoTempo::data));
         return itens;
+    }
+
+    /** Aberturas e prazos dos 7 dias a partir de {@code inicio}, com o status de cada entrega para o usuário. */
+    public List<EventoSemana> semana(LocalDate inicio) {
+        Usuario u = acesso.atual();
+        LocalDateTime agora = LocalDateTime.now(clock);
+        LocalDateTime de = inicio.atStartOfDay();
+        LocalDateTime ate = inicio.plusDays(7).atStartOfDay();
+        List<EventoSemana> itens = new ArrayList<>();
+        cursosDo(u).forEach((curso, papel) -> {
+            boolean aluno = papel == PapelCurso.ALUNO;
+            for (Atividade a : atividadesComPrazo(curso, aluno, agora)) {
+                LocalDateTime abertura = a instanceof Tarefa t ? t.getAbertura() : ((Questionario) a).getAbertura();
+                if (dentro(abertura, de, ate)) {
+                    itens.add(new EventoSemana(a.getId(), a.getTitulo(), a.tipo(), curso.getId(), curso.getNomeCompleto(),
+                            abertura, "ABRE", "PENDENTE"));
+                }
+                LocalDateTime prazo = prazo(a);
+                if (dentro(prazo, de, ate)) {
+                    itens.add(new EventoSemana(a.getId(), a.getTitulo(), a.tipo(), curso.getId(), curso.getNomeCompleto(),
+                            prazo, a instanceof Tarefa ? "PRAZO" : "FECHA", status(a, aluno, u.getId(), prazo, agora)));
+                }
+            }
+        });
+        itens.sort(Comparator.comparing(EventoSemana::quando));
+        return itens;
+    }
+
+    private static boolean dentro(LocalDateTime data, LocalDateTime de, LocalDateTime ate) {
+        return data != null && !data.isBefore(de) && data.isBefore(ate);
+    }
+
+    private String status(Atividade a, boolean aluno, Long usuarioId, LocalDateTime prazo, LocalDateTime agora) {
+        if (aluno && concluida(a, usuarioId)) {
+            return "ENVIADA";
+        }
+        if (prazo.isBefore(agora)) {
+            return "ATRASADA";
+        }
+        return prazo.toLocalDate().equals(agora.toLocalDate()) ? "VENCENDO" : "PENDENTE";
     }
 
     private void adicionarSeNoMes(List<ItemLinhaDoTempo> itens, YearMonth mes, Curso curso, Atividade a, LocalDateTime data,
