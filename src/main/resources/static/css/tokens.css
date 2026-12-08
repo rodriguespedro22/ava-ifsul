@@ -56,16 +56,17 @@
     --bs-primary-rgb: 47, 158, 65;
     --bs-danger: var(--alert);
     --bs-danger-rgb: 200, 25, 30;
+    --bs-success: var(--accent);
+    --bs-success-rgb: 47, 158, 65;
+    --bs-info: var(--muted);
+    --bs-info-rgb: 93, 104, 96;
+    --bs-secondary: var(--muted);
+    --bs-secondary-rgb: 93, 104, 96;
+    --bs-warning: #8a5a1f;
+    --bs-warning-rgb: 138, 90, 31;
     --bs-border-radius: var(--r-8);
     --bs-border-radius-sm: var(--r-8);
     --bs-border-radius-lg: var(--r-12);
-}
-
-body {
-    font-family: var(--font-sans);
-    font-variant-numeric: tabular-nums;
-    background: var(--ground);
-    color: var(--ink);
 }
 
 .titulo-display { font-family: var(--font-display); font-weight: 400; font-size: var(--fs-44); line-height: 1.1; letter-spacing: -.01em; }
