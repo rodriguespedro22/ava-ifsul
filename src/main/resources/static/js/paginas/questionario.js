@@ -11,7 +11,7 @@ import { abasQuiz } from './abasQuiz.js';
 
 const ctx = await montarAtividade({ abas: (a, c) => abasQuiz(a, c, 'quiz') });
 if (ctx) {
-    const { atividade, corpo, professor } = ctx;
+    const { atividade, corpo, professor, definirStatus } = ctx;
     const d = atividade.detalhes;
     const limite = d.tempoLimiteMin ? duracaoTexto(d.tempoLimiteMin * 60000) : null;
 
@@ -26,10 +26,11 @@ if (ctx) {
         }
         limpar(corpo);
         const max = r.notaMaxima ?? d.notaMaxima ?? 10;
-        corpo.append(el('div', { class: 'box py-3 quizinfo' },
-            el('p', {}, `Tentativas permitidas: ${r.tentativasPermitidas ? r.tentativasPermitidas : 'Ilimitado'}`),
-            limite ? el('p', {}, `Limite de tempo: ${limite}`) : null,
-            el('p', {}, 'Método de avaliação: Nota mais alta')));
+        const fato = (rotulo, valor) => el('div', { class: 'quiz-fato' }, el('dt', {}, rotulo), el('dd', {}, valor));
+        corpo.append(el('dl', { class: 'quizinfo' },
+            fato('Tentativas permitidas', r.tentativasPermitidas ? String(r.tentativasPermitidas) : 'Ilimitado'),
+            limite ? fato('Limite de tempo', limite) : null,
+            fato('Método de avaliação', 'Nota mais alta')));
 
         if (professor) {
             corpo.append(el('div', { class: 'quizattempt' },
@@ -40,6 +41,9 @@ if (ctx) {
         }
 
         const finalizadas = r.tentativas.filter((t) => t.estado === 'FINALIZADA');
+        if (r.emAndamentoId) definirStatus('Tentativa em andamento', 'alerta');
+        else if (finalizadas.length) definirStatus(`Nota ${formatarNota(r.melhorNota)}/${formatarNota(max)}`, 'ok');
+        else definirStatus(r.podeTentar ? 'Não respondido' : 'Fechado');
         if (r.tentativas.length) {
             corpo.append(el('h3', { class: 'mt-4' }, 'Resumo das suas tentativas anteriores'),
                 el('div', { class: 'table-responsive' }, el('table', { class: 'generaltable quizattemptsummary table table-striped' },

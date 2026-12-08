@@ -1,18 +1,28 @@
 /* Fórum: lista de tópicos e posts no estilo Moodle 5 (Boost). */
 .avatar-iniciais {
     display: inline-flex; align-items: center; justify-content: center; flex: none;
-    width: 35px; height: 35px; border-radius: 50%;
-    background: #e2e6ea; color: #1d2125; font-size: .8rem; font-weight: 600;
+    width: 32px; height: 32px; border-radius: 50%;
+    background: var(--chip); color: var(--ink); font-size: var(--fs-12); font-weight: 600;
 }
-.avatar-iniciais.grande { width: 50px; height: 50px; font-size: 1rem; }
-.discussion-list th, .discussion-list td { vertical-align: middle; }
-.discussion-list thead th { font-weight: 700; border-bottom-width: 2px; white-space: nowrap; }
-.discussion-list .topic { font-weight: 400; }
-.discussion-list .lastpost small { display: block; }
-.novo-topico { max-width: 50rem; margin-bottom: 1.5rem; }
+.avatar-iniciais.grande { width: 40px; height: 40px; font-size: var(--fs-14); }
+.lista-discussoes { list-style: none; padding: 0; margin: 0; background: var(--panel); border-radius: var(--r-12); padding: var(--s-12); }
+.lista-discussoes li { position: relative; display: flex; align-items: center; gap: var(--s-12); min-height: 63px; padding: var(--s-8) 14px; margin-bottom: var(--s-8);
+    background: var(--ground); border: 1px solid var(--chip); border-radius: var(--r-10); }
+.lista-discussoes li:last-child { margin-bottom: 0; }
+.lista-discussoes li:hover { background: var(--raised); }
+.lista-discussoes .disc-texto { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.lista-discussoes .topic { color: var(--ink); font-weight: 500; text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lista-discussoes .topic::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.lista-discussoes .topic:focus-visible { outline: none; }
+.lista-discussoes li:has(.topic:focus-visible) { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
+.lista-discussoes .disc-meta { color: var(--muted); font-size: var(--fs-12); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lista-discussoes .disc-respostas { font-size: var(--fs-12); background: var(--chip); color: var(--muted); border-radius: var(--r-pill); padding: 2px 10px; white-space: nowrap; }
+@media (prefers-reduced-motion: no-preference) { .lista-discussoes li { transition: background-color .15s; } }
+.novo-topico { max-width: 50rem; margin-bottom: 1.5rem; background: var(--panel); border-radius: var(--r-12); padding: var(--s-20); }
 .forum-post-container { margin-bottom: 1rem; }
 .forum-post-container.indent, .caixa-resposta.indent { margin-left: 3rem; }
-.forumpost { border: 1px solid #dee2e6; border-radius: .5rem; padding: 1rem; background: #fff; }
+.forumpost { border: 1px solid var(--rule); border-radius: var(--r-12); padding: var(--s-16) var(--s-20); background: var(--raised); }
+.forum-post-container:first-child .forumpost { background: var(--panel); border-color: var(--panel); }
 .post-content-container { overflow-wrap: anywhere; line-height: 1.5; }
 .caixa-resposta { margin-bottom: 1.5rem; }
 @media (max-width: 575.98px) {

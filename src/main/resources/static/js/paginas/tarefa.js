@@ -29,19 +29,22 @@ function classeTempo(status) {
     return '';
 }
 
-async function telaAluno({ atividade, corpo }) {
+async function telaAluno({ atividade, corpo, definirStatus = () => {} }) {
     Estado.carregando(corpo);
     let status;
     try {
         status = await api.get(`/tarefas/${atividade.id}/meu-status`);
     } catch (erro) {
-        Estado.erro(corpo, erro.message, () => telaAluno({ atividade, corpo }));
+        Estado.erro(corpo, erro.message, () => telaAluno({ atividade, corpo, definirStatus }));
         return;
     }
     limpar(corpo);
     const envio = new Envio(status.envio ?? {});
     const temEnvio = Boolean(status.envio);
     const max = atividade.detalhes.notaMaxima ?? 10;
+    const atrasada = !temEnvio && /atrasad/i.test(status.tempoRestante ?? '');
+    definirStatus(envio.avaliado() ? `Avaliada: ${envio.notaFormatada(max)}` : status.statusEnvio,
+        envio.avaliado() || envio.status === 'ENVIADO' ? 'ok' : atrasada ? 'alerta' : 'neutro');
 
     if (status.podeEditar) {
         const acoes = el('div', { class: 'd-flex gap-2 mb-3 flex-wrap' },
@@ -129,8 +132,10 @@ async function telaEdicao({ atividade, corpo }) {
 
     if (atividade.detalhes.permiteArquivo !== false) {
         const lista = el('ul', { class: 'fp-lista' });
-        const mensagem = el('div', { class: 'dndupload-message' }, icone('fa-solid fa-cloud-arrow-up'), 'Você pode arrastar e soltar arquivos aqui para adicioná-los.');
         const seletor = el('input', { type: 'file', class: 'd-none', multiple: true, onchange: () => { enviarArquivos([...seletor.files]); seletor.value = ''; } });
+        const mensagem = el('div', { class: 'dndupload-message' },
+            el('strong', {}, 'Arraste e solte arquivos aqui'),
+            el('span', {}, 'ou ', el('button', { type: 'button', class: 'btn btn-link p-0 align-baseline', onclick: () => seletor.click() }, 'escolha no computador')));
         const area = el('div', { class: 'fp-area' }, lista, mensagem);
         const gerenciador = el('div', { class: 'filemanager' },
             el('div', { class: 'fp-toolbar' },

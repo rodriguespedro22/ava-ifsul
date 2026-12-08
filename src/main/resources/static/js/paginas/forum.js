@@ -4,6 +4,7 @@ import { Toast } from '../componentes/Toast.js';
 import { el, icone, limpar } from '../util/dom.js';
 import { formatarCurta } from '../util/datas.js';
 import { montarAtividade } from './atividadeBase.js';
+import { corPessoa } from '../util/corPessoa.js';
 
 /** Formulário "Acrescentar um novo tópico" (assunto + mensagem), com erros por campo. */
 function formularioTopico(forumId, aoCancelar) {
@@ -39,7 +40,7 @@ function formularioTopico(forumId, aoCancelar) {
 
 const ctx = await montarAtividade();
 if (ctx) {
-    const { atividade, corpo, professor } = ctx;
+    const { atividade, corpo, professor, definirStatus } = ctx;
     const avisos = atividade.detalhes.tipoForum === 'AVISOS';
     const podeCriar = !avisos || professor;
     const area = el('div', {});
@@ -56,7 +57,7 @@ if (ctx) {
         }
         limpar(area);
         if (podeCriar) {
-            const botao = el('button', { type: 'button', class: 'btn btn-primary mb-3', onclick: () => {
+            const botao = el('button', { type: 'button', class: 'btn btn-primary mb-3 acao-principal', onclick: () => {
                 botao.replaceWith(formularioTopico(atividade.id, () => carregar()));
                 area.querySelector('#assunto')?.focus();
             } }, avisos ? 'Acrescentar um novo tópico' : 'Acrescentar um novo tópico de discussão');
@@ -66,18 +67,17 @@ if (ctx) {
             area.append(el('div', { class: 'forumnodiscuss alert alert-info' }, 'Ainda não há nenhum tópico de discussão neste fórum.'));
             return;
         }
-        area.append(el('div', { class: 'table-responsive' }, el('table', { class: 'table discussion-list' },
-            el('thead', {}, el('tr', {},
-                el('th', { scope: 'col' }, 'Discussão'),
-                el('th', { scope: 'col' }, 'Iniciado por'),
-                el('th', { scope: 'col', class: 'text-center' }, 'Respostas'),
-                el('th', { scope: 'col' }, 'Última mensagem'))),
-            el('tbody', {}, ...lista.map((d) => el('tr', { class: 'discussion' },
-                el('th', { scope: 'row', class: 'topic' }, el('a', { href: `/mod/forum/discuss.html?id=${atividade.id}&d=${d.id}` }, d.assunto)),
-                el('td', { class: 'author' }, el('div', { class: 'd-flex align-items-center gap-2' },
-                    el('span', { class: 'avatar-iniciais', 'aria-hidden': 'true' }, d.iniciais), d.autor)),
-                el('td', { class: 'text-center' }, String(d.respostas)),
-                el('td', { class: 'lastpost' }, el('div', {}, d.ultimoAutor), el('small', { class: 'text-muted' }, formatarCurta(d.ultimaMensagem)))))))));
+        definirStatus(`${lista.length} ${lista.length === 1 ? 'discussão' : 'discussões'}`);
+        area.append(el('ul', { class: 'discussion-list lista-discussoes', 'aria-label': 'Discussões' }, ...lista.map((d) => {
+            const cor = corPessoa(d.autor);
+            const respostas = `${d.respostas} ${d.respostas === 1 ? 'resposta' : 'respostas'}`;
+            return el('li', { class: 'discussion' },
+                el('span', { class: 'avatar-iniciais', 'aria-hidden': 'true', style: `background:${cor.fundo};color:${cor.texto}` }, d.iniciais),
+                el('div', { class: 'disc-texto' },
+                    el('a', { class: 'topic', href: `/mod/forum/discuss.html?id=${atividade.id}&d=${d.id}` }, d.assunto),
+                    el('span', { class: 'disc-meta' }, `${d.autor} · última de ${d.ultimoAutor}, ${formatarCurta(d.ultimaMensagem)}`)),
+                el('span', { class: 'disc-respostas' }, respostas));
+        })));
     };
     if (!podeCriar) corpo.prepend(el('p', { class: 'text-muted small' }, icone('fa-solid fa-circle-info me-1'), 'Apenas professores publicam neste fórum de avisos. Você pode responder aos tópicos.'));
     await carregar();

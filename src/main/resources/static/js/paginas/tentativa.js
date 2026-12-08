@@ -33,10 +33,11 @@ function iniciar({ atividade, corpo, layout }, tentativa) {
 
     const timer = cron.restante() !== null ? el('div', { id: 'quiz-timer', role: 'timer' }) : null;
     const botoesNav = el('div', { class: 'qn_buttons' });
+    const progresso = el('p', { class: 'qn-progresso', 'aria-live': 'polite' });
     layout.blocos.append(el('section', { class: 'block block_quiz_navblock card mb-3', role: 'region', 'aria-label': 'Navegação do questionário' },
         el('div', { class: 'card-body p-3' },
             el('h5', { class: 'card-title d-inline' }, 'Navegação do questionário'),
-            el('div', { class: 'card-text content mt-3' }, timer, botoesNav,
+            el('div', { class: 'card-text content mt-3' }, timer, progresso, botoesNav,
                 el('a', { href: '#', class: 'endtestlink', onclick: (e) => { e.preventDefault(); irPara(questoes.length); } }, 'Finalizar tentativa ...')))));
     if (window.innerWidth >= 992) layout.gavetaBlocos.abrir();
 
@@ -57,6 +58,8 @@ function iniciar({ atividade, corpo, layout }, tentativa) {
 
     function desenharNav() {
         limpar(botoesNav);
+        const feitas = questoes.filter((q) => respostas[q.id]).length;
+        progresso.textContent = `${feitas} de ${questoes.length} respondidas`;
         questoes.forEach((q, i) => botoesNav.append(el('button', {
             type: 'button', class: `qnbutton${respostas[q.id] ? ' answersaved' : ''}${i === pagina ? ' thispage' : ''}`,
             title: respostas[q.id] ? 'Resposta salva' : 'Ainda não respondida', 'aria-label': `Questão ${i + 1}`,
@@ -119,11 +122,12 @@ function iniciar({ atividade, corpo, layout }, tentativa) {
     function resumo() {
         return el('div', {},
             el('h2', { class: 'h3 mb-3' }, 'Resumo da tentativa'),
-            el('table', { class: 'generaltable quizsummaryofattempt table table-striped' },
+            el('p', { class: 'resumo-contagem' }, `${questoes.filter((q) => respostas[q.id]).length} de ${questoes.length} questões respondidas.`),
+            el('table', { class: 'generaltable quizsummaryofattempt table' },
                 el('thead', {}, el('tr', {}, el('th', { scope: 'col' }, 'Questão'), el('th', { scope: 'col' }, 'Estado'))),
                 el('tbody', {}, ...questoes.map((q, i) => el('tr', {},
                     el('td', {}, el('a', { href: '#', onclick: (e) => { e.preventDefault(); irPara(i); } }, String(i + 1))),
-                    el('td', {}, respostas[q.id] ? 'Resposta salva' : 'Ainda não respondida'))))),
+                    el('td', {}, el('span', { class: `resumo-estado${respostas[q.id] ? ' salva' : ''}` }, respostas[q.id] ? 'Resposta salva' : 'Ainda não respondida')))))),
             el('div', { class: 'text-center my-3' },
                 el('button', { type: 'button', class: 'btn btn-secondary mb-3', onclick: () => irPara(0) }, 'Retornar à tentativa'),
                 cron.restante() !== null ? el('p', {}, 'Esta tentativa deve ser enviada antes do fim do tempo.') : null,
