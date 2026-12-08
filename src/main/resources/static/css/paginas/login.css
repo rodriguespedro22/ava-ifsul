@@ -1,21 +1,47 @@
-/* pagelayout-login do Boost, medido no APNP. */
-body.pagelayout-login #page {
-    background: var(--ground);
-    margin-top: 0; padding-top: 3rem !important; padding-left: 15px; padding-right: 15px; min-height: 100vh;
+/* Acesso: duas colunas — formulário à esquerda, painel tonal com a marca à direita. */
+body.pagelayout-login { background: var(--ground); }
+body.pagelayout-login #page.login-split {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    min-height: 100vh; padding: var(--s-16); gap: var(--s-16);
 }
-.pagelayout-login #page-content { display: flex; justify-content: center; }
-.login-wrapper { display: flex; align-items: center; justify-content: center; min-height: calc(100vh - 6rem); }
-.login-container {
-    background: #fff; width: 500px; max-width: 100%; padding: 3rem; margin-bottom: 2rem;
-    border-radius: .5rem; box-shadow: 0 .5rem 1rem rgb(0 0 0 / .15);
-}
-.login-logo { display: flex; justify-content: center; margin-bottom: 1rem; }
-.login-logo img { max-height: 100px; }
-.login-heading { font-size: 1.4rem; margin-bottom: 1rem; }
+.login-form-col { display: flex; align-items: center; justify-content: center; padding: var(--s-32) var(--s-16); }
+.login-container { width: 100%; max-width: 380px; }
+.login-logo { margin-bottom: var(--s-32); }
+.login-logo img { height: 48px; width: auto; }
+.login-heading { font-family: var(--font-display); font-weight: 400; font-size: var(--fs-32); line-height: 1.15; letter-spacing: -.01em; margin: 0 0 var(--s-8); color: var(--ink); }
+.login-sub { color: var(--muted); margin-bottom: var(--s-20); }
+.login-form .form-label { font-weight: 500; font-size: var(--fs-14); margin-bottom: var(--s-4); }
+.login-form .form-control { background: var(--raised); border-color: var(--rule); }
 .login-form .btn-primary { width: 100%; }
-.login-form-forgotpassword { text-align: center; }
-.login-divider { margin-top: 1.5rem; margin-bottom: 1.5rem; border-top: 1px solid #dee2e6; }
-.loginerrors { margin-bottom: 1rem; }
-@media (max-width: 575.98px) { .login-container { padding: 2rem 1.25rem; } }
-.pagelayout-login #region-main, .pagelayout-login #region-main-box { background: transparent; }
+.login-form-forgotpassword { font-size: var(--fs-14); }
+.login-divider { margin: var(--s-20) 0 var(--s-12); border-top: 1px solid var(--rule); }
+.login-cookies { padding: 0; font-size: var(--fs-14); color: var(--muted); text-decoration: underline; }
+.login-cookies:hover { color: var(--ink); }
+.loginerrors { margin-bottom: var(--s-16); }
+.login-aviso { background: var(--panel); border-radius: var(--r-10); padding: var(--s-12) var(--s-16); margin-bottom: var(--s-16); }
+
+.login-marca {
+    background: var(--panel); border-radius: var(--r-12); padding: var(--s-32);
+    display: flex; flex-direction: column; justify-content: flex-end; gap: var(--s-8);
+}
+.login-marca p { margin: 0; }
+.login-marca-rotulo { font-size: var(--fs-12); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; font-weight: 500; }
+.login-marca-titulo { font-family: var(--font-display); font-size: var(--fs-44); line-height: 1.1; letter-spacing: -.01em; color: var(--ink); max-width: 14ch; }
+.login-marca-texto { color: var(--muted); max-width: 36ch; font-size: var(--fs-15); }
+
+@media (max-width: 860px) {
+    body.pagelayout-login #page.login-split { grid-template-columns: 1fr; padding: var(--s-12); }
+    .login-marca { order: -1; padding: var(--s-20); }
+    .login-marca-titulo { font-size: var(--fs-32); }
+    .login-form-col { padding: var(--s-16) var(--s-4); align-items: flex-start; }
+    .login-logo { margin-bottom: var(--s-20); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .login-container, .login-marca { animation: login-entra .4s cubic-bezier(.2,.7,.2,1) both; }
+    .login-marca { animation-delay: .06s; }
+    @keyframes login-entra { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+}
+
+/* Rodapé flutuante (popover) */
 .pagelayout-login #page-footer { background: transparent !important; }
