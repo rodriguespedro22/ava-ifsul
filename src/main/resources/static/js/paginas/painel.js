@@ -9,7 +9,6 @@ import { saudacao } from '../util/saudacao.js';
 import { corDisciplina } from '../util/coresDisciplina.js';
 import { urlAtividade } from '../util/icones.js';
 
-// Requisito 5: Painel (my/index.html) — saudação, contadores, semana, próximo passo, disciplinas, avisos,
 // linha do tempo e calendário.
 const layout = await Layout.montar({ titulo: 'Início', ativo: 'myhome', classeBody: 'pagelayout-mydashboard path-my painel-novo', semTitulo: true });
 const usuario = layout.usuario;

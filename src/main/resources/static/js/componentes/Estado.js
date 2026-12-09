@@ -1,6 +1,5 @@
 import { el, icone, limpar } from '../util/dom.js';
 
-// Estados de carregando / erro / vazio (requisito de interatividade do Front-end III).
 export class Estado {
     /** Esqueleto tonal no lugar do conteúdo; o texto fica só para leitores de tela. */
     static carregando(alvo, texto = 'Carregando...', linhas = 3) {

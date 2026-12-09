@@ -1,6 +1,5 @@
 import { el, limpar } from '../util/dom.js';
 
-// Diálogos modais montados e removidos do DOM a cada uso (requisito 4).
 export class Modal {
     constructor({ titulo, corpo, botoes = [], tamanho = '' }) {
         this.fundo = el('div', { class: 'modal-backdrop fade show' });

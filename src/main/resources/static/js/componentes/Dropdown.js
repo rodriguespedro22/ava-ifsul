@@ -1,4 +1,3 @@
-// Requisito 4: componente que cria/remove a classe e o listener de fechar.
 export class Dropdown {
     static #aberto = null;
 

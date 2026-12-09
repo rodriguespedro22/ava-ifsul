@@ -1,4 +1,3 @@
-// Requisito 3: classe de domínio do curso.
 export class Curso {
     constructor(dto = {}) {
         Object.assign(this, dto);

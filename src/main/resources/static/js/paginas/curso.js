@@ -9,7 +9,6 @@ import { el, parametro } from '../util/dom.js';
 import { corDisciplina } from '../util/coresDisciplina.js';
 import { abasCurso, trilhaCurso } from './abasCurso.js';
 
-// Requisito 5: página do curso (course/view.html?id=).
 const id = parametro('id');
 const curso = new Curso(await api.get(`/cursos/${id}`).catch((e) => ({ erro: e })));
 

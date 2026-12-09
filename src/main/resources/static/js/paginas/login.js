@@ -4,7 +4,6 @@ import { Modal } from '../componentes/Modal.js';
 import { el } from '../util/dom.js';
 import { caminhoInterno } from '../util/redirecionamento.js';
 
-// Requisito 5 (Front-end III): eventos da página de login.
 const form = document.querySelector('#login');
 const caixaErro = document.querySelector('#loginerrors');
 const mensagemErro = document.querySelector('#loginerrormessage');

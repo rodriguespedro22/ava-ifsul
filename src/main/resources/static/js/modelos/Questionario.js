@@ -1,4 +1,3 @@
-// Requisito 3: regras do questionário no cliente (cronômetro da tentativa e textos de estado).
 const dois = (n) => String(n).padStart(2, '0');
 
 export class Cronometro {

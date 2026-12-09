@@ -62,7 +62,7 @@ A senha de todas é **`Apnp@2026`**. Ela vem só do seed de demonstração e nã
 $env:DB_PASSWORD = "sua-senha"; .\gradlew.bat bootRun --args="--spring.profiles.active=mysql"
 ```
 
-As tabelas são criadas pelo Hibernate (`ddl-auto: update`) e o seed roda na primeira vez. Não havia MySQL disponível na máquina de desenvolvimento, então **o projeto foi testado com H2**. O perfil `mysql` usa a mesma camada JPA, sem SQL específico de banco.
+As tabelas são criadas pelo Hibernate (`ddl-auto: update`) e o seed roda na primeira vez. O projeto foi testado com H2. O perfil `mysql` usa a mesma camada JPA, sem SQL específico de banco.
 
 ### Testes
 
@@ -80,12 +80,11 @@ npm test
 
 ## Login e sessão
 
-O login copia a tela do APNP (opção escolhida no início do projeto). A autenticação é simples, por sessão HTTP:
+A autenticação é por sessão HTTP:
 
 - `POST /api/auth/login` confere a senha (hash BCrypt) e guarda o id do usuário na sessão;
 - o cookie é `HttpOnly` com `SameSite=Lax`, e a sessão expira em 2 h;
 - sem sessão, a API responde **401** e o front volta para o login. Perfil insuficiente responde **403**.
-`Atividade` é abstrata e cada subclasse responde do seu jeito a `tipo()` e à regra de disponibilidade (polimorfismo).
 
 ## Endpoints REST (prefixo `/api`)
 

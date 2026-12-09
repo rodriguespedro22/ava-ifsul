@@ -1,4 +1,3 @@
-// Requisito 3: envio de tarefa com regras de exibição (status, nota formatada).
 const numero = (v) => Number(String(v).replace(',', '.'));
 const brl = (v) => numero(v).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 

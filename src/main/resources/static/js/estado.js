@@ -1,4 +1,3 @@
-// Requisito 2 (Front-end III): estado da aplicação como objeto literal.
 const armazenamento = typeof sessionStorage !== 'undefined' ? sessionStorage : null;
 
 export const ESTADO = {

@@ -1,6 +1,5 @@
 import { formatarDataMoodle } from '../util/datas.js';
 
-// Requisito 3: hierarquia de classes com polimorfismo (cada tipo sabe sua URL, ícone e datas).
 export class Atividade {
     constructor(dto = {}) {
         // Campos do DTO que têm o mesmo nome de um método (ex.: "icone") não podem esconder o método.

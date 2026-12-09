@@ -1,6 +1,5 @@
 import { CONFIG } from '../config.js';
 
-// Requisitos 6, 7 e 8 (Front-end III): fetch + async/await + try/catch, com tratamento de 401/4xx/5xx.
 export class ErroApi extends Error {
     constructor(status, mensagem, campos = null) {
         super(mensagem);

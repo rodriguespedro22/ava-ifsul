@@ -8,7 +8,6 @@ import { Curso } from '../modelos/Curso.js';
 import { el, icone, limpar, parametro } from '../util/dom.js';
 import { formatarDataMoodle } from '../util/datas.js';
 
-// Requisito 5: perfil do usuário (user/profile.html?id=) e edição do próprio perfil.
 const avatar = el('img', { src: '/img/avatar.svg', class: 'userpicture defaultuserpic', width: '100', height: '100', alt: '' });
 const layout = await Layout.montar({ titulo: 'Perfil', ativo: null, imagem: avatar, classeBody: 'path-user pagelayout-mypublic' });
 const idPerfil = parametro('id') ?? String(layout.usuario.id);

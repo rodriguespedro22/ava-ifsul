@@ -7,7 +7,6 @@ import { el, icone, limpar } from '../util/dom.js';
 import { corDisciplina } from '../util/coresDisciplina.js';
 import { formatarNota } from '../util/notas.js';
 
-// Requisito 5: "Meus cursos" (my/courses.html) — agrupamento, busca, ordenação e visão.
 const layout = await Layout.montar({ titulo: 'Meus cursos', ativo: 'mycourses', classeBody: 'pagelayout-mycourses path-my' });
 const hoje = new Date().toISOString().slice(0, 10);
 

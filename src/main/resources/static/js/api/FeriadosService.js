@@ -2,7 +2,6 @@ import { CONFIG } from '../config.js';
 
 const fetchPadrao = typeof fetch !== 'undefined' ? fetch.bind(globalThis) : null;
 
-// Requisito 6 (Front-end III): consumo de API pública externa (BrasilAPI), com cache por ano.
 export class FeriadosService {
     #cache = new Map();
 
