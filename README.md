@@ -1,9 +1,6 @@
 # AVA IFSul: proposta de um Moodle melhor para o IFSul
 
-**Integrante:** Pedro Rodrigues · matrícula: _preencher_
 **Disciplinas:** Desenvolvimento Back-end II e Desenvolvimento Front-end III (TSI-4AN, 2026.2, IFSul Charqueadas)
-
-> A professora autorizou usar o mesmo projeto nas duas disciplinas, desde que cada uma tenha todos os seus requisitos atendidos. As tabelas da seção [Mapa de requisitos](#mapa-de-requisitos) mostram onde cada um está.
 
 ## Objetivo
 
@@ -41,16 +38,6 @@ O Moodle com o tema Boost entrega tudo, mas mistura o que é urgente com o que �
 - **Sistema visual único.** Os valores de cor, tipografia (Gloock nos títulos grandes, Onest no resto), raios e espaços ficam em `css/tokens.css`. O `apnp.css` e o `componentes.css` só aplicam esses valores sobre o Bootstrap.
 - **Acessibilidade (meta AA).** Os verdes e vermelhos de texto foram escolhidos para ter contraste AA sobre o fundo (`--accent-ink`), os botões e itens da barra lateral têm foco visível, o que importa ao usar só o teclado, e as animações só rodam com `prefers-reduced-motion: no-preference`.
 - **Responsivo.** Em tela estreita (menos de 900 px) a barra lateral e as gavetas viram painéis sobrepostos.
-
-## Como executar
-
-Requisito: **JDK 21** (o Gradle vem no wrapper, não precisa instalar).
-
-```powershell
-.\gradlew.bat bootRun
-```
-
-Abra <http://localhost:8080>. Na primeira execução o banco é criado em `./dados/` e preenchido com dados de exemplo.
 
 ### Contas de demonstração (dados fictícios)
 
@@ -98,25 +85,6 @@ O login copia a tela do APNP (opção escolhida no início do projeto). A autent
 - `POST /api/auth/login` confere a senha (hash BCrypt) e guarda o id do usuário na sessão;
 - o cookie é `HttpOnly` com `SameSite=Lax`, e a sessão expira em 2 h;
 - sem sessão, a API responde **401** e o front volta para o login. Perfil insuficiente responde **403**.
-
-Login não era obrigatório em Back-end II. Ele foi incluído porque os três perfis fazem parte do fluxo do Moodle e não substitui nenhum requisito.
-
-## Entidades e relacionamentos
-
-```
-Usuario 1──* Matricula *──1 Curso 1──* Secao 1──* Atividade  (herança SINGLE_TABLE)
-   │            (papel: PROFESSOR | ALUNO,                       ├─ Arquivo ──1 ArquivoArmazenado
-   │             único usuario+curso)                            ├─ Link
-   │                                                             ├─ Rotulo
-   │                                                             ├─ Forum 1──* Discussao 1──* RespostaForum
-   │                                                             ├─ Tarefa 1──* Envio *──* ArquivoArmazenado
-   │                                                             └─ Questionario 1──* Questao 1──* Alternativa
-   │                                                                      └─1──* Tentativa 1──* RespostaQuestao
-   ├──* Envio (aluno, avaliadoPor)
-   ├──* Tentativa (aluno)
-   └──* Discussao / RespostaForum (autor)
-```
-
 `Atividade` é abstrata e cada subclasse responde do seu jeito a `tipo()` e à regra de disponibilidade (polimorfismo).
 
 ## Endpoints REST (prefixo `/api`)
@@ -187,26 +155,3 @@ Caminhos relativos a `src/main/resources/static/` (front) e `src/main/java/br/ed
 | 1.3 | CRUD | Usuários e cursos (Administração do site), seções, atividades e questões (modo de edição), envios e notas. Create, Read, Update e Delete aparecem na tela. |
 | 1.4 | Interface web consumindo a API | todas as páginas em `static/` usam `js/api/ApiClient.js`. O Painel usa `/painel/semana` e `/painel/progresso` (`js/paginas/painel.js`) |
 | 1.5 | Exportação JSON/XML baixável | `controller/NotaController.java:28` e `:34`, `service/ExportacaoService.java`. Na tela: menu **Exportar** em Notas e Participantes (`js/componentes/MenuExportar.js`) |
-
-## Roteiros de apresentação
-
-### Back-end II (passos do enunciado)
-
-1. **Tema e objetivo:** versão melhorada do APNP, com o fluxo completo de admin, professor e aluno.
-2. **Entidades e relacionamentos:** diagrama acima e console H2 (`MATRICULAS`, `ATIVIDADES` com a coluna discriminadora).
-3. **Camadas:** abrir `CursoController` → `CursoService` → `CursoRepository` → `Curso` + `CursoRequest`/`CursoResponse`.
-4. **CRUD:** como `admin`, criar um usuário (mostrar o erro de *username* duplicado), criar um curso, editar e excluir.
-5. **Integração:** matricular o novo usuário. Entrar como ele e mostrar o curso em Meus cursos. Como professor, ligar o modo de edição e criar uma tarefa com "a partir de" no futuro, que o aluno vê bloqueada.
-6. **Exportação:** em Notas, Exportar → JSON e XML (o arquivo é baixado).
-7. **Painel:** em Postman (ou no navegador), `GET /painel/semana?inicio=…` e `GET /painel/progresso` como aluno e como professor, e o resultado na faixa Sua semana e no bloco de progresso.
-8. **Regras:** envio depois da data limite (409), nota acima da máxima (400), aluno tentando abrir aviso no fórum (403), segunda matrícula no mesmo curso (409).
-
-### Front-end III (cerca de 20 minutos)
-
-| Tempo | Conteúdo |
-|---|---|
-| 0–3 min | Objetivo e API: Painel com a faixa Sua semana e o calendário marcando os feriados da BrasilAPI. Abrir `FeriadosService.js` e mostrar `fetch` + `async/await` + `try/catch`. |
-| 3–7 min | Objetos literais (`config.js`, `estado.js`) e classes (`Atividade`/`Tarefa`, `Usuario.nomeCompleto()`, `Cronometro`). |
-| 7–12 min | DOM e eventos: busca e filtro em Meus cursos, modo de edição criando e removendo atividades sem recarregar, arrastar e soltar arquivo na tarefa. |
-| 12–16 min | Estados de carregando, erro e vazio: desligar a rede no DevTools e mostrar "Tentar novamente"; mostrar uma busca sem resultado. |
-| 16–20 min | Responsividade (DevTools em 375 px: barra lateral e gavetas do índice e dos blocos) e organização das pastas `css/` e `js/`. |
